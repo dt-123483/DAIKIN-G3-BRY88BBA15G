@@ -8,7 +8,7 @@
 - 归档变更包括拆分目录、编写中文使用说明、生成版本索引和校验表。上游源码快照保留文件内容，省略 GitHub 工作流与管理文件、站点附带的原厂二进制和安装程序。原仓的多机型目录用于保留相对路径、构建脚本和第三方声明。仓内镜像没有重新编译、修改或重新签名。
 - 参阅[原始第三方声明](upstream/beta/THIRD_PARTY_NOTICES.md)、[许可文本](upstream/beta/licenses/)、[HomeSpan MIT 许可](upstream/beta/DAIKIN/lib/HomeSpan/LICENSE)、[屏幕工程说明](upstream/screen/README.md)。SDK、字体、图形、第三方库和依赖的权利分别由各自条款确定。下载或本地构建前请核对相应版本许可。
 - **米家组件有独立限制。** 请一并阅读 [MIoT BLE SDK 许可](upstream/beta/common/xiaomi_iot/miot-ble-sdk/LICENSE)及[使用声明](upstream/beta/common/xiaomi_iot/miot-ble-sdk/NOTICE.md)。该组件只允许约定的非商业学习、研究、教学与技术交流，保留版权和声明。该限制仅适用于其覆盖的材料。不得由本仓 GPL 文本推定组合固件的商业授权或再分发权。米家二进制仅提供上游地址、大小和摘要。
-- 原厂部件与可选字库仅提供来源和摘要。个人 Flash 备份、账号、密钥与设备配置不属于归档。资料按现状提供，无适销性或特定用途担保。请先备份，核实板型与供电。
+- 原厂部件仅提供来源和摘要。字库与屏幕源码所附资源完全一致，参阅[字体版权与许可](upstream/screen/licenses/README.md)。个人 Flash 备份、账号、密钥与设备配置不属于归档。资料按现状提供，无适销性或特定用途担保。请先备份，核实板型与供电。
 
 ## 对应源码
 

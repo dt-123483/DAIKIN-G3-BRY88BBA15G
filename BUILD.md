@@ -2,10 +2,11 @@
 
 ## ESP32
 
-源码基线为 [v1.1.2-beta.2](upstream/beta/)，[G3 专用代码](upstream/beta/BRY88BBA15G/)与 [DAIKIN 公共工程](upstream/beta/DAIKIN/)共同构建。建议在 Linux 或 WSL2 的 Linux 文件系统中使用 Git 检出。准备 Python 3.11、venv、Git、CMake、Ninja、常用 C/C++ 构建工具和网络。第一次构建会下载依赖。
+源码基线为 [v1.1.2-beta.2](upstream/beta/)，[G3 专用代码](upstream/beta/BRY88BBA15G/)与 [DAIKIN 公共工程](upstream/beta/DAIKIN/)共同构建。建议在 Linux 或 WSL2 的 Linux 文件系统中使用 Git 检出。准备 Python 3.11、venv、Git、CMake、Ninja、常用 C/C++ 构建工具和网络。第一次构建会下载依赖。上游 check_version.py 依赖独立 Git 根目录和提交信息，建议按以下命令检出与快照相同的标签构建。不能直接将本仓的子目录视为独立 Git 仓库。
 
 ```bash
-cd upstream/beta
+git clone --branch v1.1.2-beta.2 --depth 1 https://github.com/phicomm-io/iotcloud-community-firmware.git g3-build
+cd g3-build
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install platformio -r requirements-build.txt
@@ -24,11 +25,17 @@ PHICOMM_FIRMWARE_VARIANT=g3 ./DAIKIN/build.sh
 
 ## 屏幕 SWM34SVET6-50
 
-[屏幕工程](upstream/screen/) 独立构建。准备 arm-none-eabi-gcc、CMake、Python 和芯片厂商 SWM341_Lib。按 [SDK 文件摘要](upstream/screen/platform/swm34s/sdk.lock.json) 核对 Synwit SWM34S 2025-08-07 版本。另见 [LVGL 等依赖](upstream/screen/dependencies.lock.json) 和 [cJSON](upstream/screen/cjson.lock.json)。厂商 SDK 和编译器需自行取得。
+[屏幕工程](upstream/screen/) 独立构建。准备 arm-none-eabi-gcc、CMake、Python 和芯片厂商 SWM341_Lib。按 [SDK 文件摘要](upstream/screen/platform/swm34s/sdk.lock.json) 核对 Synwit SWM34S 2025-08-07 版本。另见 [LVGL 等依赖](upstream/screen/dependencies.lock.json) 和 [cJSON](upstream/screen/platform/cjson.lock.json)。厂商 SDK 和编译器需自行取得。
 
 ```bash
 # 从本仓根目录执行，替换 SDK 绝对路径
 cd upstream/screen
+cache="$HOME/.cache/phicomm/sources"
+mkdir -p "$cache"
+git clone --depth 1 --branch v8.3.11 https://github.com/lvgl/lvgl.git "$cache/lvgl-8.3.11"
+git clone --depth 1 --branch v1.7.19 https://github.com/DaveGamble/cJSON.git "$cache/cJSON-1.7.19"
+python3 tools/check_dependencies.py "$cache/lvgl-8.3.11"
+python3 tools/check_cjson.py "$cache/cJSON-1.7.19"
 cmake -S . -B build/host -DCMAKE_BUILD_TYPE=Release
 cmake --build build/host -j4
 ctest --test-dir build/host --output-on-failure
