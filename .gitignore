@@ -1,0 +1,9 @@
+/downloads/
+/backups/
+**/.venv/
+**/__pycache__/
+**/.pio/
+*.local.json
+*.pem
+*.key
+.env

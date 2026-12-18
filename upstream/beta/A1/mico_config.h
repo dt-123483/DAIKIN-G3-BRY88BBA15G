@@ -1,0 +1,15 @@
+#pragma once
+
+#define APP_INFO "Phicomm A1 community firmware"
+#include "../common/generated/build_version.h"
+#define FIRMWARE_REVISION FIRMWARE_VERSION
+#define MANUFACTURER "Phicomm Community"
+#define SERIAL_NUMBER "A1"
+#define PROTOCOL "openiot.a1.local"
+#define MICO_DEFAULT_APPLICATION_STACK_SIZE 4096
+#define MICO_WLAN_CONFIG_MODE CONFIG_MODE_EASYLINK_WITH_SOFTAP
+#define EasyLink_TimeOut 60000
+#define EasyLink_ConnectWlan_Timeout 20000
+/* Application owns Wi-Fi and HTTP. Do not enable SDK autoconf/config server. */
+
+#define MICO_CONFIG_SERVER_PORT 8000 /* Compiled SDK code; service stays disabled. */

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" class="device-illustration" aria-hidden="true" focusable="false">
+        <path d="M28 11 68 6a2 2 0 0 1 2 2v55a3 3 0 0 1-3 3H30a4 4 0 0 1-4-4V14a3 3 0 0 1 2-3z"/>
+        <path class="art-ink" d="m30 14 36-5-14 54H31a2 2 0 0 1-2-2V16a2 2 0 0 1 1-2z"/>
+        <circle class="art-light" cx="45" cy="28" r="10"/>
+        <circle class="art-ink" cx="45" cy="28" r="7.5"/>
+        <rect class="art-cutout" x="41" y="26.5" width="8" height="3" rx="1"/>
+        <path class="art-light" d="M34 43h5v2h-5zm8 0h5v2h-5zm8 0h5v2h-5zM34 49h5v2h-5zm8 0h5v2h-5zm8 0h5v2h-5z"/>
+</svg>

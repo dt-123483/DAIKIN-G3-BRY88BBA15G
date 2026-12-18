@@ -1,0 +1,119 @@
+--- a/libraries/utilities/json_c/json_util.c
++++ b/libraries/utilities/json_c/json_util.c
+@@ -133,68 +133,28 @@
+ 
+ int json_parse_int64(const char *buf, int64_t *retval)
+ {
+-	int32_t num64;
+-	if (sscanf(buf, "%ld", &num64) != 1)
+-	{
+-		MC_DEBUG("Failed to parse, sscanf != 1\n");
+-		return 1;
+-	}
+-	const char *buf_skip_space = buf;
+-	int orig_has_neg = 0;
+-	// Skip leading spaces
+-	while (isspace((int)*buf_skip_space) && *buf_skip_space)
+-		buf_skip_space++;
+-	if (*buf_skip_space == '-')
+-	{
+-		buf_skip_space++;
+-		orig_has_neg = 1;
+-	}
+-	// Skip leading zeros, but keep at least one digit
+-	while (buf_skip_space[0] == '0' && buf_skip_space[1] != '\0')
+-		buf_skip_space++;
+-	if (buf_skip_space[0] == '0' && buf_skip_space[1] == '\0')
+-		orig_has_neg = 0; // "-0" is the same as just plain "0"
+-	
+-	if (errno != ERANGE)
+-	{
+-		char buf_cmp[100];
+-		char *buf_cmp_start = buf_cmp;
+-		int recheck_has_neg = 0;
+-		snprintf(buf_cmp_start, sizeof(buf_cmp), "%ld", num64);
+-                
+-		if (*buf_cmp_start == '-')
+-		{
+-			recheck_has_neg = 1;
+-			buf_cmp_start++;
+-		}
+-		// No need to skip leading spaces or zeros here.
+-
+-		int buf_cmp_len = strlen(buf_cmp_start);
+-		/**
+-		 * If the sign is different, or
+-		 * some of the digits are different, or
+-		 * there is another digit present in the original string
+-		 * then we NOT successfully parsed the value.
+-		 */
+-		if (orig_has_neg != recheck_has_neg ||
+-		    strncmp(buf_skip_space, buf_cmp_start, strlen(buf_cmp_start)) != 0 ||
+-			(strlen(buf_skip_space) != buf_cmp_len &&
+-			 isdigit((int)buf_skip_space[buf_cmp_len])
+-		    )
+-		   )
+-		{
+-			errno = ERANGE;
+-		}
+-	}
+-	if (errno == ERANGE)
+-	{
+-		if (orig_has_neg)
+-			num64 = INT32_MIN;
+-		else
+-			num64 = INT32_MAX;
+-	}
+-	*retval = num64;
+-	return 0;
++    /* Preserve the full signed 64-bit JSON integer without libc's shared
++     * errno/reentrancy state. Callers validate their own narrower ranges;
++     * json_object_get_int retains its separate signed 32-bit saturation. */
++    const unsigned char *p = (const unsigned char *)buf;
++    uint64_t value = 0;
++    int negative = 0;
++    if (!p || !retval) return 1;
++    while (*p && isspace(*p)) p++;
++    if (*p == '-' || *p == '+') negative = *p++ == '-';
++    if (*p < '0' || *p > '9') return 1;
++    const uint64_t limit = negative ? (uint64_t)INT64_MAX + 1u : (uint64_t)INT64_MAX;
++    do {
++        uint64_t digit = (uint64_t)(*p++ - '0');
++        if (value > (limit - digit) / 10u) return 1;
++        value = value * 10u + digit;
++    } while (*p >= '0' && *p <= '9');
++    while (*p && isspace(*p)) p++;
++    if (*p) return 1;
++    /* Avoid negating INT64_MIN or converting its unsigned magnitude to a
++     * signed value before the range has been resolved. */
++    *retval = negative ? (value == (uint64_t)INT64_MAX + 1u ? INT64_MIN : -(int64_t)value) : (int64_t)value;
++    return 0;
+ }
+ 
+ #if HAVE_REALLOC == 0
+--- a/libraries/utilities/json_c/json_object.c
++++ b/libraries/utilities/json_c/json_object.c
+@@ -318,9 +318,20 @@
+ /* json_object_int */
+ 
+ static int json_object_int_to_json_string(struct json_object* jso,
+-					  struct printbuf *pb)
+-{
+-  return sprintbuf(pb, "%d", jso->o.c_int64);
++                                          struct printbuf *pb)
++{
++  /* nano printf does not implement a portable int64 format. Emit decimal
++   * digits directly, including INT64_MIN, without libc varargs or scratch
++   * allocations. printbuf owns its normal checked growth. */
++  char number[21], *end = number + sizeof(number), *p = end;
++  int64_t value = jso->o.c_int64;
++  uint64_t magnitude = value < 0 ? 0u - (uint64_t)value : (uint64_t)value;
++  do {
++    *--p = (char)('0' + magnitude % 10u);
++    magnitude /= 10u;
++  } while (magnitude);
++  if (value < 0) *--p = '-';
++  return printbuf_memappend(pb, p, (int)(end - p));
+ }
+ 
+ struct json_object* json_object_new_int(int32_t i)

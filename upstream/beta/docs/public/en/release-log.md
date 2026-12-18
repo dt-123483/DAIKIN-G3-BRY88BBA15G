@@ -1,0 +1,1195 @@
+[简体中文](Release-Log) · [Contents](EN-Home)
+
+Features, fixes and upgrade requirements for each release.
+
+## v1.1.2-beta.2
+
+- **Faster Shuse updates**. With the Shuse SS006 profile, Daikin G1, G2 and G3 Mi Home builds send readings every second over a direct Bluetooth connection, up from once every five seconds. They also advertise more frequently to Bluetooth gateways when readings change.
+- **Restore missing Shuse readings**. Fixed an issue where Mi Home showed only historical data for some Daikin G2 and G3 devices using the Shuse SS006 profile.
+
+## v1.1.2-beta.1
+
+- **Fewer MQTT retries on unstable networks**. A1, TC1, M1 and S30M-V1B gradually space out and stagger MQTT retries after repeated disconnects. Fast retries resume after one minute online.
+- **Restore live readings for Shuse**. Daikin G1, G2 and G3 Mi Home builds resend current readings after Bluetooth login with the Shuse SS006 profile so the app can show live values alongside history.
+- **Reduce busy responses in the web interface**. Daikin G1, G2 and G3 Mi Home builds use less memory for web requests. They pause periodic reports when MQTT messages back up and send the latest readings once the backlog clears.
+- **Fix repeated G3 screen settings changes**. Daikin G3 now saves screen settings reliably when you make several changes in succession.
+
+## v1.1.1-beta.5
+
+- **Fix TVOC reporting for the Shuse profile**. Daikin G2 and G3 Mi Home builds report valid TVOC concentrations when set to the Shuse SS006 profile.
+
+## v1.1.1-beta.4
+
+- **Shuse Air Quality Monitor (BLE) support**. Daikin G1, G2 and G3 Mi Home builds let you choose the Mi Home Temperature and Humidity Monitor 3 Pro or Shuse SS006 and see their available readings. Enable Mi Home Bluetooth under Settings → Connection services. OTA updates preserve the existing profile and pairing. First-time installs default to Shuse.
+- **Switching profiles**. Switching clears the pairing on the device and restarts it. Remove the old entry in the Mi Home app, then add the new model.
+
+## v1.1.1-beta.3
+
+**Changes since v1.0.0**
+
+- **Daikin G3 Mi Home online updates**. Fixes online updates switching Mi Home devices to the standard edition. On older builds, first upload `daikin_BRY88BBA15G-mi-home.signed.bin` in the device WebUI. Future online updates will select only Mi Home images. The first affected prebuilt release was v1.1.0-beta.2 (2026-12-11).
+
+- **Switching Daikin editions manually**. Upload a signed package for the same model to switch editions. G2 supports Standard, Mi Home and Hub. On an older Hub build, update to this Hub release first. G1 and G3 can switch between Standard and Mi Home.
+
+- **Experimental Daikin G1 (BRY88AA151K) support**. Standard and Mi Home builds show temperature, humidity, particulate matter, CO₂ and VOC levels. VOC readings use levels 1, 2 and 4 after about five minutes of warm-up. G1 hardware and the original partition layout await verification. Back up flash before the first installation and write the AA full image at 0x0 over serial.
+
+- **Daikin G2 (BRY88AB151K) upgrades**. G2 standard, Hub and Mi Home filenames now use AB. G2 devices running an older AX build can upload the matching signed AB package directly. G1 and G2 have separate downloads and reject cross-model OTA packages before erasing flash.
+
+- **Firmware downloads**. The download page opens the beta section by default and shows release changes and checksums separately.
+
+- **Daikin Mi Home Bluetooth authentication**. G2 and G3 Mi Home builds now retry failed authentication notifications in order and clear the queue on disconnect after repeated failures. The Android Mi Home authentication error (−55) reported on v1.1.0-beta.3 still needs confirmation on a phone.
+
+- **Full LAN status queries**. When memory is tight, all models can hold one full UDP status request for about 200 ms. Sampling and control commands still run directly.
+
+- **Concurrent Daikin requests**. G2 and G3 reuse status snapshots and publish sensor metadata less often. Standard and Mi Home builds allocate MQTT receive buffers by message size. G3 defers refreshes under memory pressure and resumes sampling after OTA.
+
+- **M1 direct uploads**. M1 erases flash as the upload progresses, limits competing connections and verifies signatures faster.
+
+- **TC1, A1 and M1 memory use**. Reduce MQTT configuration copies, streamline TC1 control replies and logging, and shrink A1 and M1 firmware.
+
+- **Concurrent S30 replies**. S30 can briefly wait for buffer space when MQTT and LAN requests overlap, reducing failed replies.
+
+- **Daikin G2 readings missing after Mi Home pairing**. Correct the Bluetooth advertising address so a paired G2 can report sensor readings through a Mi Home gateway. The issue was introduced in v1.1.0-beta.1 on 2026-12-11. After upgrading an affected G2, remove its old entry from Mi Home, clear pairing on the device WebUI and add it again.
+
+- **Connection services**. Toggle HTTP, MQTT, LAN UDP and Bemfa independently in the WebUI. Fresh configurations enable HTTP only. The basic management page can re-enable HTTP. OTA, Wi-Fi provisioning and Mi Home pairing pause applicable services and restore the configured state when they end.
+
+- **G3 米家版 / Daikin G2 / G3 Mi Home builds**. The separate G2 and G3 builds support pairing, sensor reporting and clearing pairing when Mi Home Bluetooth is enabled under Connection Services. G3 reports actual battery readings when available. Both models have prebuilt downloads and local build options.
+
+- **Daikin connection service settings migration**. v1.1.0-beta.2 fixed the first save of connection service settings after upgrading from a public RC or 0.9 build, preserving existing Wi-Fi and MQTT settings. The issue was introduced in v1.1.0-beta.1 on 2026-12-11.
+
+- **Daikin Wi-Fi recovery and G3 setup**. Daikin devices back off after Wi-Fi connection failures. G3 setup verifies the LAN connection before saving Wi-Fi settings and displays the address assigned by DHCP. The G3 stock MCU handshake also starts without saved configuration.
+
+- **Daikin sensors and G3 screen**. Improve stock sensor compensation and particulate sample freshness. G3 adds configurable TVOC warm-up, a home page and per-page idle policies, improves screen UART recovery and MJPEG forwarding, and adds a time sync fallback server. Some display features require the matching screen firmware.
+
+- **A1 and Home Assistant**. A1 accepts Home Assistant commands on linkage topics.
+
+- **TC1 and S30 power**. Expose power sample age and reporting interval. S30 retains the last power sample while the meter data is fresh and clears it on expiry.
+
+- **Beta and firmware downloads**. Beta is for early testing and RC is for release qualification. Separate G1, G2 and G3 Mi Home download cards offer raw OTA, signed OTA and full serial images. See the [open-source component notices](https://phicomm-io.github.io/guides/en/open-source-components.html) for build instructions and upstream references.
+
+[Full comparison](https://github.com/phicomm-io/iotcloud-community-firmware/compare/v1.0.0...v1.1.1-beta.3)
+
+## v1.1.1-beta.2
+
+**Changes since v1.0.0**
+
+- **Experimental Daikin G1 (BRY88AA151K) support**. Standard and Mi Home builds show temperature, humidity, particulate matter, CO₂ and VOC levels. VOC readings use levels 1, 2 and 4 after about five minutes of warm-up. G1 hardware and the original partition layout await verification. Back up flash before the first installation and write the AA full image at 0x0 over serial.
+
+- **Daikin G2 (BRY88AB151K) upgrades**. G2 standard, Hub and Mi Home filenames now use AB. G2 devices running an older AX build can upload the matching signed AB package directly. G1 and G2 have separate downloads and reject cross-model OTA packages before erasing flash.
+
+- **Firmware downloads**. The download page opens the beta section by default and shows release changes and checksums separately.
+
+- **Daikin Mi Home Bluetooth authentication**. G2 and G3 Mi Home builds now retry failed authentication notifications in order and clear the queue on disconnect after repeated failures. The Android Mi Home authentication error (−55) reported on v1.1.0-beta.3 still needs confirmation on a phone.
+
+- **Full LAN status queries**. When memory is tight, all models can hold one full UDP status request for about 200 ms. Sampling and control commands still run directly.
+
+- **Concurrent Daikin requests**. G2 and G3 reuse status snapshots and publish sensor metadata less often. Standard and Mi Home builds allocate MQTT receive buffers by message size. G3 defers refreshes under memory pressure and resumes sampling after OTA.
+
+- **M1 direct uploads**. M1 erases flash as the upload progresses, limits competing connections and verifies signatures faster.
+
+- **TC1, A1 and M1 memory use**. Reduce MQTT configuration copies, streamline TC1 control replies and logging, and shrink A1 and M1 firmware.
+
+- **Concurrent S30 replies**. S30 can briefly wait for buffer space when MQTT and LAN requests overlap, reducing failed replies.
+
+- **Daikin G2 readings missing after Mi Home pairing**. Correct the Bluetooth advertising address so a paired G2 can report sensor readings through a Mi Home gateway. The issue was introduced in v1.1.0-beta.1 on 2026-12-11. After upgrading an affected G2, remove its old entry from Mi Home, clear pairing on the device WebUI and add it again.
+
+- **Connection services**. Toggle HTTP, MQTT, LAN UDP and Bemfa independently in the WebUI. Fresh configurations enable HTTP only. The basic management page can re-enable HTTP. OTA, Wi-Fi provisioning and Mi Home pairing pause applicable services and restore the configured state when they end.
+
+- **G3 米家版 / Daikin G2 / G3 Mi Home builds**. The separate G2 and G3 builds support pairing, sensor reporting and clearing pairing when Mi Home Bluetooth is enabled under Connection Services. G3 reports actual battery readings when available. Both models have prebuilt downloads and local build options.
+
+- **Daikin connection service settings migration**. v1.1.0-beta.2 fixed the first save of connection service settings after upgrading from a public RC or 0.9 build, preserving existing Wi-Fi and MQTT settings. The issue was introduced in v1.1.0-beta.1 on 2026-12-11.
+
+- **Daikin Wi-Fi recovery and G3 setup**. Daikin devices back off after Wi-Fi connection failures. G3 setup verifies the LAN connection before saving Wi-Fi settings and displays the address assigned by DHCP. The G3 stock MCU handshake also starts without saved configuration.
+
+- **Daikin sensors and G3 screen**. Improve stock sensor compensation and particulate sample freshness. G3 adds configurable TVOC warm-up, a home page and per-page idle policies, improves screen UART recovery and MJPEG forwarding, and adds a time sync fallback server. Some display features require the matching screen firmware.
+
+- **A1 and Home Assistant**. A1 accepts Home Assistant commands on linkage topics.
+
+- **TC1 and S30 power**. Expose power sample age and reporting interval. S30 retains the last power sample while the meter data is fresh and clears it on expiry.
+
+- **Beta and firmware downloads**. Beta is for early testing and RC is for release qualification. Separate G1, G2 and G3 Mi Home download cards offer raw OTA, signed OTA and full serial images. See the [open-source component notices](https://phicomm-io.github.io/guides/en/open-source-components.html) for build instructions and upstream references.
+
+[Full comparison](https://github.com/phicomm-io/iotcloud-community-firmware/compare/v1.0.0...v1.1.1-beta.2)
+
+## v1.1.1-beta.1
+
+**Changes since v1.0.0**
+
+- **Daikin Mi Home Bluetooth authentication**. G2 and G3 Mi Home builds now retry failed authentication notifications in order and clear the queue on disconnect after repeated failures. The Android Mi Home authentication error (−55) reported on v1.1.0-beta.3 still needs confirmation on a phone.
+
+- **Full LAN status queries**. When memory is tight, all models can hold one full UDP status request for about 200 ms. Sampling and control commands still run directly.
+
+- **Concurrent Daikin requests**. G2 and G3 reuse status snapshots and publish sensor metadata less often. Standard and Mi Home builds allocate MQTT receive buffers by message size. G3 defers refreshes under memory pressure and resumes sampling after OTA.
+
+- **M1 direct uploads**. M1 erases flash as the upload progresses, limits competing connections and verifies signatures faster.
+
+- **TC1, A1 and M1 memory use**. Reduce MQTT configuration copies, streamline TC1 control replies and logging, and shrink A1 and M1 firmware.
+
+- **Concurrent S30 replies**. S30 can briefly wait for buffer space when MQTT and LAN requests overlap, reducing failed replies.
+
+- **Daikin G2 readings missing after Mi Home pairing**. Correct the Bluetooth advertising address so a paired G2 can report sensor readings through a Mi Home gateway. The issue was introduced in v1.1.0-beta.1 on 2026-12-11. After upgrading an affected G2, remove its old entry from Mi Home, clear pairing on the device WebUI and add it again.
+
+- **Connection services**. Toggle HTTP, MQTT, LAN UDP and Bemfa independently in the WebUI. Fresh configurations enable HTTP only. The basic management page can re-enable HTTP. OTA, Wi-Fi provisioning and Mi Home pairing pause applicable services and restore the configured state when they end.
+
+- **G3 米家版 / Daikin G2 / G3 Mi Home builds**. The separate G2 and G3 builds support pairing, sensor reporting and clearing pairing when Mi Home Bluetooth is enabled under Connection Services. G3 reports actual battery readings when available. Both models have prebuilt downloads and local build options.
+
+- **Daikin connection service settings migration**. v1.1.0-beta.2 fixed the first save of connection service settings after upgrading from a public RC or 0.9 build, preserving existing Wi-Fi and MQTT settings. The issue was introduced in v1.1.0-beta.1 on 2026-12-11.
+
+- **Daikin Wi-Fi recovery and G3 setup**. Daikin devices back off after Wi-Fi connection failures. G3 setup verifies the LAN connection before saving Wi-Fi settings and displays the address assigned by DHCP. The G3 stock MCU handshake also starts without saved configuration.
+
+- **Daikin sensors and G3 screen**. Improve stock sensor compensation and particulate sample freshness. G3 adds configurable TVOC warm-up, a home page and per-page idle policies, improves screen UART recovery and MJPEG forwarding, and adds a time sync fallback server. Some display features require the matching screen firmware.
+
+- **A1 and Home Assistant**. A1 accepts Home Assistant commands on linkage topics.
+
+- **TC1 and S30 power**. Expose power sample age and reporting interval. S30 retains the last power sample while the meter data is fresh and clears it on expiry.
+
+- **Beta and firmware downloads**. Beta is for early testing and RC is for release qualification. Separate G2 and G3 Mi Home download cards offer raw OTA, signed OTA and full serial images. See the [open-source component notices](https://phicomm-io.github.io/guides/en/open-source-components.html) for build instructions and upstream references.
+
+[Full comparison](https://github.com/phicomm-io/iotcloud-community-firmware/compare/v1.0.0...v1.1.1-beta.1)
+
+## v1.1.0-beta.3
+
+**Changes since v1.0.0**
+
+- **Daikin G2 readings missing after Mi Home pairing**. Correct the Bluetooth advertising address so a paired G2 can report sensor readings through a Mi Home gateway. The issue was introduced in v1.1.0-beta.1 on 2026-12-11. After upgrading an affected G2, remove its old entry from Mi Home, clear pairing on the device WebUI and add it again.
+
+- **Connection services**. Toggle HTTP, MQTT, LAN UDP and Bemfa independently in the WebUI. Fresh configurations enable HTTP only. The basic management page can re-enable HTTP. OTA, Wi-Fi provisioning and Mi Home pairing pause applicable services and restore the configured state when they end.
+
+- **G3 米家版 / Daikin G2 / G3 Mi Home builds**. The separate G2 and G3 builds support pairing, sensor reporting and clearing pairing when Mi Home Bluetooth is enabled under Connection Services. G3 reports actual battery readings when available. Both models have prebuilt downloads and local build options.
+
+- **Daikin connection service settings migration**. v1.1.0-beta.2 fixed the first save of connection service settings after upgrading from a public RC or 0.9 build, preserving existing Wi-Fi and MQTT settings. The issue was introduced in v1.1.0-beta.1 on 2026-12-11.
+
+- **Daikin Wi-Fi recovery and G3 setup**. Daikin devices back off after Wi-Fi connection failures. G3 setup verifies the LAN connection before saving Wi-Fi settings and displays the address assigned by DHCP. The G3 stock MCU handshake also starts without saved configuration.
+
+- **Daikin sensors and G3 screen**. Improve stock sensor compensation and particulate sample freshness. G3 adds configurable TVOC warm-up, a home page and per-page idle policies, improves screen UART recovery and MJPEG forwarding, and adds a time sync fallback server. Some display features require the matching screen firmware.
+
+- **A1 and Home Assistant**. A1 accepts Home Assistant commands on linkage topics.
+
+- **TC1 and S30 power**. Expose power sample age and reporting interval. S30 retains the last power sample while the meter data is fresh and clears it on expiry.
+
+- **Beta and firmware downloads**. Beta is for early testing and RC is for release qualification. Separate G2 and G3 Mi Home download cards offer raw OTA, signed OTA and full serial images. See the [open-source component notices](https://phicomm-io.github.io/guides/en/open-source-components.html) for build instructions and upstream references.
+
+[Full comparison](https://github.com/phicomm-io/iotcloud-community-firmware/compare/v1.0.0...v1.1.0-beta.3)
+
+## v1.1.0-beta.2
+
+- **Daikin connection services**. Fix a failure when saving connection service settings for the first time after upgrading from a released Daikin RC or 0.9 build. Existing Wi-Fi and MQTT settings survive the upgrade and the first save.
+
+## v1.1.0-beta.1
+
+### Connection services
+
+Manage HTTP, MQTT, LAN UDP and Bemfa independently under Connection services. New configurations enable HTTP only. Upgrades retain configured services. The basic management page can re-enable HTTP. OTA, Wi-Fi provisioning and Mi Home pairing pause the applicable services. The configured state resumes after completion, cancellation or failure.
+
+### Daikin G2 / G3 Mi Home builds
+
+Separate local builds for BRY88AB and BRY88BBA15G enable Mi Home BLE pairing, sensor reporting and pairing reset. G3 reports actual battery readings when available. The public Beta downloads use the standard build configuration. See [open-source component notices](open-source-components.md) for build options and upstream links.
+
+## v1.0.0
+
+**v1.0.0 accumulates features and fixes since v0.9.27. Back up configuration and choose the matching model and variant. Components update separately; see each guide for matching versions. G1 compatibility remains unconfirmed.**
+
+### Internationalized device and setup pages
+
+Expand Chinese and English text coverage in device and setup pages while retaining the existing visual style. Slim images retain their setup pages; the independent frontend provides full device controls.
+
+### Internationalized platform, service messages and email
+
+The management platform, success and error messages, and email templates use Chinese and English text. Applications continue to use stable error codes. Platform services are deployed separately from device OTA updates.
+
+### Separate device language and MQTT names
+
+Persist the device language and republish MQTT and Home Assistant entity names in that language. Browser language is configured separately; entity identifiers, unique IDs and topics remain unchanged.
+
+### Expand Local connection on demand
+
+The independent device-management frontend, platform and Pages demos use a Local connection button that reveals collapsible IP and password inputs while retaining the existing style.
+
+### Limit new usernames and MQTT aliases
+
+New platform usernames and MQTT aliases contain 3–32 ASCII letters, digits, underscores, dots or hyphens. Existing long accounts retain login and may add a short MQTT alias. Email login is handled separately. This does not replace account rules for third-party brokers.
+
+### Show Wi-Fi and sensor MCU versions separately
+
+Show the original Wi-Fi module and sensor MCU versions separately, or unknown when unreadable. The open-source sensor MCU is recommended first for stock 11.x; migration from 17.1.2.3 or 17.x is not currently recommended. Wi-Fi OTA does not update the sensor MCU.
+
+### PM2.5 smoothing in the sensor MCU
+
+Requires a separate open-source sensor MCU update: a three-sample median and adaptive smoothing suppress PM2.5 spikes while following sustained increases quickly. Raw sensor frames remain available. This feature is not included in Wi-Fi OTA.
+
+### Optional formaldehyde and PM2.5 buzzer alarms
+
+Enable formaldehyde and PM2.5 threshold buzzer alarms separately; both are off by default. A capable open-source sensor MCU is required. Lamp colors, scheduled alarms and manual tones remain separate controls.
+
+### Double-press alarm stop and whole-display switching
+
+With the matching new open-source sensor MCU, a single press toggles the screen. When an alarm is ringing, a double press only stops it. Otherwise, when configured, it switches both formaldehyde and PM2.5 regions between original and user readings.
+
+### Separate long-press reprovisioning and factory reset
+
+With the matching new open-source sensor MCU, release after holding for at least 3 but under 10 seconds to clear Wi-Fi and the web password while keeping MQTT and other settings. Hold for 10 seconds to factory-reset network-module settings; independent sensor MCU music is retained. Both MCUs restart after settings are saved, including while offline.
+
+### User readings and independent expiry for both regions
+
+Configure local sensors, paired LAN devices, authorized MQTT devices or API data separately for the formaldehyde and PM2.5 regions, with independent colors and expiry. Double-press switches both regions together. Missing, expired, offline or invalid data restores only its region without changing acquisition or alarms. A capable separately updated sensor MCU is required.
+
+### Publish TC1 power and effective A1 fan output
+
+Provide M1 user readings with TC1 power and effective A1 primary-fan output carrying identity, freshness and validity. A1 reports the current 0–100% output, including the fresh-air variant, rather than RPM. Unavailable readings are not represented as zero.
+
+### Display modes and native legends for the physical screen
+
+The PM region supports three integer digits up to 999. The formaldehyde region offers integer, automatic kilo scaling, two decimals, one decimal with a trailing zero, or fixed division by 1000. Its decimal point is fixed after the first digit. Legends and native units have separate visibility controls; the units remain mg/m³ and µg/m³. Positive local or MQTT overflow is limited to the selected mode maximum.
+
+### Nine independent lamp segments per region
+
+Control the red, green and yellow segments independently at each of three positions in each region, including multiple colors at one position. Alternatively, apply two thresholds to the original physical value before display conversion.
+
+### Write raw digits and complete lamp segments through the API
+
+For a saved API-region configuration, display_value.set accepts an integer from 0 to 999, decimal point, legend and native-unit visibility, and all nine lamp segments. It does not scale, round, clamp or apply threshold colors. PM decimal points, fractional numbers and out-of-range digits are rejected. Writes must match the revision and expiry; TTL 0 clears only that region.
+
+### Display negotiation, revision checks and configuration migration
+
+New display configuration uses revision/CAS checks and accepts compact or colon-separated MAC addresses in either case. Probe the sensor MCU before enabling new interfaces and retain the frozen legacy API and UART behavior. Defined older configurations and backups migrate; unknown future layouts enter recovery.
+
+### Separate DAIKIN hub and shared web login
+
+The separate hub variant adds LAN discovery, pairing and management to sensor functions. It shares the device web password and session: an unset password permits direct access, while an existing password requires authentication. The hub username remains a topic namespace; cloud email registration and GitHub login are not included.
+
+### Hub device and service settings
+
+Open Hub management from the device page to configure LAN devices, upstream MQTT, Bemfa mappings and optional Apple Home. Control and hub pages share the device web session.
+
+### Remove the embedded hub MQTT broker
+
+The hub no longer provides a local TCP 1883 or WebSocket MQTT broker. Devices, Home Assistant and other MQTT clients use an external broker; the hub manages devices over paired UDP.
+
+### Upstream MQTT and Bemfa forwarding
+
+The hub acts as an upstream MQTT client, forwarding events by direction and topic mapping and supporting Bemfa device mappings. LAN devices use mDNS discovery and paired UDP instead of an embedded broker.
+
+### Optional HomeKit HAP bridge
+
+Experimental HAP bridging is off by default and supports six TC1 switches, S30 sockets, A1 purifiers and fresh-air variants, lights and valid M1 / DAIKIN G2 / G3 sensors. Purifiers use the standard AirPurifier service; Apple Home controls the primary icon when grouped with a light. HomeKit pairing is stored separately and excluded from ordinary configuration backups. Matter is not included.
+
+### Explicitly confirmed conversion from full to hub
+
+A new full image advertising this capability can switch to hub over local HTTP using the web password, a signed hub image that fits the installed OTA slot, and explicit confirmation. Network settings are retained. Ordinary updates remain variant-isolated; direct hub-to-full OTA is unsupported.
+
+### Complete configuration backup, validated restore and migration protection
+
+Download or restore complete configuration over local HTTP protected by the web password after validating the model, variant, configuration version and contents. Retain supported older-configuration migration paths. Unsupported layouts preserve storage and require confirmation before clearing it. M1 MCU music and HomeKit pairing are excluded from ordinary Wi-Fi configuration backups.
+
+### Check cross-version differences within the update page
+
+On TC1, A1 and M1, the browser fetches and verifies structured release data in the device update page and computes changes from the current to the target version. If data is unavailable, the page explains the reason and requires additional confirmation before proceeding. The existing website comparison link remains available.
+
+### 8 KiB allocation reserve for EMW3080 release images
+
+A1 and M1 release images lower the memory allocation reserve to 8 KiB. This does not apply to TC1’s EMW3031 or Daikin’s ESP32.
+
+### Open source, archives and cross-repository development rules
+
+Archive v0.9.x and organize CI, issue and PR templates, and contribution rules for interfaces, configuration migration and pinned dependencies. Maintained code uses GPL-3.0 while third-party notices are retained. Repository and development-material changes are separate from device OTA features.
+
+### Device-organized guides and shared developer protocols
+
+Organize installation, updates, daily use and recovery guides by M1, A1, TC1 and Daikin while retaining the Pages style. Centralized Chinese and English developer Pages document interfaces, protocols, configuration compatibility and examples.
+
+### Settings for two display regions, digits and nine lamp segments
+
+The full device page configures each formaldehyde or PM region’s source, expiry, display mode, legend and unit visibility, and nine lamp segments, plus whole-display switching on double press. It shows sensor MCU support and confirmation status and previews the fixed glass layout. Applying the new display requires a capable MCU.
+
+### Separate controls for both sensor buzzer alarms
+
+The page provides separate formaldehyde and PM2.5 threshold buzzer switches, both off by default, and checks saved configuration. Older unsupported sensor MCUs show the capability limitation.
+
+### Show the hub itself in the device list
+
+The hub automatically appears in its own device list, where its local sensors and device settings are accessible. The self entry does not consume any of the 12 external-device slots and cannot be removed or registered again as an external device.
+
+### Make the device web password optional for hub setup
+
+Hub management does not require setting a web password first. An unset password permits direct access; an existing password requires authentication. The hub shares device web login without a separate hub login password. UDP pairing and external-broker credentials remain separate.
+
+### Allow full-to-hub conversion without first setting a web password
+
+A new full image advertising conversion support can switch through its LAN web page using a matching signed hub image and explicit confirmation, without first setting a web password. An existing password still requires authentication. Model, signature and installed OTA-slot checks remain in force, network settings are retained, ordinary updates remain variant-isolated, and direct hub-to-full OTA is unsupported.
+
+### Refresh HomeKit status after settings changes
+
+After changing the HomeKit switch or resetting pairing, the page continues checking status while the hub restarts, shows the current state when the service returns, and prompts for sign-in if the session expires. It does not replay the change or reset request, or display stale pairing codes while waiting.
+
+### Publish generic numeric fields
+
+Devices use MessagePack schema 3 with retained metadata and non-retained state snapshots. Field IDs declare names, types and units; readings carry validity and age. TC1 power, effective A1 fan output and DAIKIN / M1 readings use number fields. A1 output is 0–100%, not RPM. Invalid values are not represented as zero.
+
+### Select M1 numeric sources by device and field
+
+M1 display-profile schema 4 selects a source by device and field, rather than adapting to its model. New numeric fields do not need another model mapping. M1 accepts only `number` fields matching the configured type and unit. Missing, invalid, `unknown` or other nonnumeric fields revoke the old reading; the protocol reserves future type extensions.
+
+### Reject network-only resets during M1 configuration recovery
+
+When an incompatible configuration requires confirmation, M1 rejects a network-only reset instead of reporting success or acknowledging success to the controller. Stored bytes remain intact until a full clear is explicitly confirmed in the page. Full clearing still checks the storage commit, allows retry after failure and blocks further writes when the commit result is uncertain. No automatic migration for unknown third-party layouts is added.
+
+### Restore the full maintenance page
+
+Fix missing content in the full Reboot and recovery page so its reboot, backup and full-clear controls are shown. The A1 Wi-Fi touch-key hold issue remains a separate investigation.
+
+### Refresh recovery state after clearing and resume setup
+
+The full and minimal setup pages refresh recovery state. After an explicitly confirmed clear, they wait for restart and reconnection before retiring the old migration warning and updating the form in the same tab. Duplicate submissions are blocked while waiting, failures can be retried, and a restart that still requires recovery is reported as an unconfirmed clear. Ordinary refreshes preserve unsaved input.
+
+### Add A1 recovery sequences for touch panels with short holds
+
+A1 reserves two Wi-Fi recovery sequences: tap twice, hold the third touch for 1–2 seconds and release to reset networking; tap three times, hold the fourth touch for 1–2 seconds and release to factory reset. Release each short tap, leave less than 0.3 seconds between touches and hold the final touch for at least 1 second and less than 5 seconds. Recovery runs only when the panel reports release, bypasses child lock and suppresses custom click and hold actions for this sequence. Existing 5 / 10 second recovery holds remain. Factory reset clears user settings. These alternative sequences remain experimental.
+
+### Use binary HTTP, device MQTT and UDP interfaces
+
+Device business APIs default to MessagePack with typed parameter views and direct output. Legacy JSON business interfaces are removed; Home Assistant keeps a separate compact JSON path. Use the matching frontend and a discovery-aware cloud platform; migrate custom JSON clients.
+
+### Cache complete business state and separate diagnostics
+
+The complete business snapshot remains available. Changes are coalesced before encoding and unchanged snapshots are reused. Read runtime, HTTP, panel and serial diagnostics on demand with diagnostics.get and shared numeric field IDs, skipping absent fields. Native MQTT and HA track delivery separately; command receipts remain independent.
+
+### Coordinate reads and retain content during tab changes
+
+The shared HTTP queue coalesces reads, prioritizes writes and bounds confirmation. It cancels stale reads and isolates late responses without cancelling issued writes. Automation pages retain existing content and unsaved forms and apply grouped updates atomically. Login layout and busy/503 handling are corrected. A1 animates locally; ordinary A1/M1 state reads run about every five seconds with brief faster confirmation after control.
+
+### Correct busy errors and MQTT memory fallback
+
+A1 distinguishes invalid parameters, revision conflicts and storage failures from resource contention. MQTT buffer-shrink failure handling preserves subscriptions and avoids replaying retained work. TC1 accepts embedded NUL bytes in binary MQTT messages. HTTP queues at most two waiting requests and returns bounded overload errors.
+
+### Discover with mDNS and communicate over paired UDP
+
+LAN business uses shared binary packets and bounded parsing. It supports administration-password pairing and existing MQTT-granted sensor sessions. Synchronous requests borrow input only during processing; asynchronous work owns its data. Shared mDNS/UDP logic reduces duplication while retaining discovery, pairing and rediscovery.
+
+### Replace the embedded hub broker with mDNS and UDP
+
+The hub discovers devices with mDNS, pairs and communicates over UDP, and provides shared web management. Upstream MQTT, Bemfa and experimental HomeKit bridging remain available. Local Home Assistant and MQTT clients must use an external broker. Pair storage, forwarding ownership/correlation, bounded queues and idle HTTP reclamation are corrected. The former embedded broker is no longer a LAN endpoint.
+
+### Optional web authentication and protected configuration migration
+
+An unset administration password permits direct web access without consuming login sessions. Configured passwords use token sessions while retaining admin Basic access. Password changes, logout and restart follow device authentication rules. Recognized 0.9.x configuration layouts preserve settings during migration; unknown layouts or unsafe writes enter recovery instead of being overwritten. Back up before upgrading and follow the model-specific migration and recovery guide.
+
+### Trim resources, pin compilers and use iotcloud hostnames
+
+The matching frontend is trimmed by device capability and unused resources and formatting dependencies are reduced. MXCHIP release builds use pinned GCC14 with the existing GCC5 runtime; S30 uses GCC5. DHCP hostnames include iotcloud, the actual model and a valid factory-MAC suffix. A1/M1/TC1 protocol identities use openiot.
+
+### Add the S30-V1B metering socket and stock network installation
+
+Add ORVIBO S30-V1B (BL2028N/BK7231N/HLW8032) using the shared web UI and binary HTTP/MQTT/UDP services. It provides outlet control, power, voltage, current, energy and persistent meter multipliers. Native RBL and STOCK_UA images use the stock partition layout; write STOCK_UA at 0x11000. First network installation from stock 2M.1220 was physically verified; configure Wi-Fi again on community first boot. The AP retains S30M_V1B_. See the operation guide for LEDs and release-triggered 5/10-second recovery. Web OTA accepts a URL only.
+
+### Shared device and hub authentication
+
+The DAIKIN hub uses the device WebUI administration password and session instead of a separate account password. With no password it opens directly. Refreshing or switching between the control and hub pages in the same tab reuses the session; sign-out and password changes clear it. Existing hub usernames, devices, pairing and forwarding settings are retained. The old hub password is retired, while the username remains the topic namespace. UDP pairing and external MQTT broker authentication remain separate.
+
+### Hub device state, power and HomeKit readings
+
+The hub reads paired-device state and sends controls over HTTP-to-UDP; the browser only needs to reach the hub. TC1 list cards no longer briefly hide power when a new reading arrives, and hide expired meter readings. M1 prioritizes the initial state and restores supported controls after a failed first capability read. HomeKit uses M1 sensor-validity flags for temperature, humidity and PM2.5. Requests are serialized and coalesced, with device identity and response-ID checks. Stale replies cannot replace another device, and issued writes are never automatically replayed. Remote pages expose supported controls and diagnostics. Use the target device’s local page for network settings, authentication, automation, upgrades and backups.
+
+### HTTP authorization and control receipts
+
+HTTP checks credentials again while queued, at execution and at reply delivery. Requests cannot retain old permissions after sign-out, expiry or a password change. Control receipts use bounded reservations, and TC1 prepares reply space before execution. Packet reception, local buttons and MQTT heartbeats keep their own scheduling. A1/M1 diagnostics report the actual requested TCP connection limit.
+
+### TC1 MQTT and S30 binary LAN fixes
+
+TC1 periodic telemetry runs on the MQTT owner thread to reduce contention. S30 uses the shared typed UDP v4 parser, password pairing, atomic authentication persistence and bounded receipts. A rejected optional SENSOR subscription no longer disconnects the main MQTT connection and retries with backoff. The cloud backend permits the exact S30 SENSOR command topic while rejecting cross-account and wildcard subscriptions.
+
+### Consistent hub pairing storage and routing
+
+The hub commits pairing credentials and the confirmed UDP route together. Failed storage does not activate a route, and temporary password writes are removed. Legacy configuration storage is reclaimed while retaining valid settings and pairing data.
+
+### Web state and UTC settings
+
+Fix stale snapshots after a state-generation change, and fetch the corresponding complete state after saving settings. A UTC offset of zero displays and saves correctly instead of becoming UTC+8.
+
+### Device names and HomeKit synchronization
+
+Devices provide name.set to change only the name. The hub synchronizes device names and TC1 / S30 socket names, notifies home controllers to refresh configuration and retains pairings and identities. A1 / M1 / DAIKIN support ConfiguredName writes with persistence and readback; socket names are read-only. Ordinary Apple Home renames are local aliases. Requires hub v1.0.0 and target devices running rc.6 or a newer compatible release.
+
+### Fix hub restarts while processing HomeKit data
+
+Fix hub restarts caused by excessive main-loop stack use when processing HomeKit data.
+
+### S30 power restoration, power rules and M1 readings
+
+S30 adds off, on and restore power-on modes and up to eight local power rules. Power strictly above or below a threshold for the specified number of seconds triggers switching; zero seconds means immediate triggering. Rules need neither MQTT nor a synced clock, and local buttons take priority. MessagePack schema 3 publishes voltage, current, power and energy metadata and readings for M1 devices on the same external broker and account without an open web page. Restore uses the last saved output; rule timers restart after reboot.
+
+### TC1 local power-condition automation
+
+TC1 adds up to eight total-power rules targeting one or all outlets, with above/below thresholds and immediate or sustained triggering. Each continuous matching condition triggers once and rearms after the condition clears. Invalid samples interrupt timing, and local buttons take priority. Existing timed tasks and binary backup layouts are retained.
+
+### S30 Wi-Fi scanning and settings migration
+
+Fix S30 scan-result bounds, allocation release and STA state handling, and defer reboot until settings are saved. The distinct PBL4 layout imports recognized PBL1/2/3 records while retaining networks, administration password, inbound and outbound pairing, names, meter multipliers and energy. MQTT cleanup retains authentication and ACL failure reasons for troubleshooting.
+
+### Web update availability and upgrade path
+
+Online updates show Install only after a successful check identifies an available version, and recheck availability on click. Up-to-date, failed or incomplete results cannot start installation. The change confirmation remains, with guidance to upgrade 0.9.x through 1.0.0 before later stable releases.
+
+### Daikin G3 screen and sensor support
+
+Adds ESP32 firmware and a separate screen MCU for BRY88BBA15G, with stock and capability-negotiated extended protocols, sensor readings, battery status, RTC synchronization, touch page navigation, module control and a startup maintenance window. New media and display policies require matching v1.0.0 screen MCU and WebUI.
+
+### Screen composition, weather and reminders
+
+Compose clocks, readings, text, line and stacked charts, weather and reminders with a preview at the real screen aspect ratio. Includes six themes, per-widget colors, wallpaper, language, brightness and weekly dimming. Font resource failures degrade display while communication and recovery services remain available. New layouts (rows × columns): weather 1×4 and 2×4, clock 1×4, and reading 1×2, with matching WebUI and MCU rendering.
+
+### Online updates for ESP32, screen and font
+
+ESP32 can check and install signed updates from GitHub, China and global mirrors; RC builds use a separate candidate channel. Screen applications and fonts can be checked, downloaded and verified from the LAN resource page; large screen uploads require direct LAN access. Wireless migration updates ESP32 first while preserving the stock screen, then optionally installs the community screen application directly while preserving the stock boot region. Get matching tools and firmware from the same release download page, or use a newer compatible release.
+
+### M1 clock recovery retries
+
+Retries transient MCU clock readback failures within a bound and schedules network time retries independently, reducing clock desynchronization after temporary communication failures.
+
+### S30 schedules, power automation and stock installation
+
+Aligns S30 socket schedules and power automation with TC1 and adds a stock OTA installer using HTTP port 80 with instructions. S30 continues to use native RBL/STOCK_UA images.
+
+### Shared WebUI and G3 demos
+
+Updates shared socket automation and power refresh, adds G3 layout, brightness, weather, reminder and online update settings, and provides screen design and device WebUI demos. Daikin downloads distinguish verified G2 from the G3 display model; G1 compatibility remains unconfirmed.
+
+### G3 NOR and wallpaper upload fixes
+
+Fixes wallpaper upload failures and the PM2.5/TVOC readings failing to resume afterward, which also blocked later OTA uploads. NOR defaults to hardware quad SFC.
+
+### G3 stock weather and Linux migration
+
+With the stock screen MCU, ESP32 converts real current weather into factory temperature, humidity and condition fields; outdoor PM2.5 remains missing. Adds Linux Bluetooth provisioning and documents the actual STA MAC, 2.4 GHz Wi-Fi and factory gateway responses for wireless migration. Fixes missing weather caused by TLS handshake timeouts with the ESP32 running at 80 MHz.
+
+### G3 startup and online update load
+
+ESP32 follows the stock 10–80 MHz dynamic frequency and automatic light-sleep policy, closing the recovery access point after Wi-Fi stabilizes. The MCU waits in shallow sleep while idle and coordinates ESP32 wake. The screen loads fonts before enabling sensors to reduce concurrent startup load. Fixes OTA preparation failures and interrupted uploads. Consecutive updates work while the screen runs normally, with sensors resuming afterward.
+
+### G3 charging and network icons
+
+The battery icon shows a lightning mark while powered by USB. A Wi-Fi icon replaces the network dot and shows a slash while offline. Corrects the external-power and battery screen-timeout selection and keeps the WebUI preview aligned with the display. Fixes the charging icon remaining on after USB is disconnected.
+
+### G3 long-press shutdown
+
+Fixes immediate restart after a long-press shutdown. Shutdown waits for key release; when USB keeps the MCU powered, a new press of about 2 seconds turns it on. Short-press paging and wake remain available. A sustained press from a sleeping display now shuts down instead of only waking it. Long-press shutdown and restart also work in minimal recovery with a black display; power-key shutdown is disabled during firmware transfer.
+
+### G3 direct screen installation from the WebUI
+
+Both first installation from stock screen firmware and later community updates support online installation or file upload. One confirmation starts verification, transfer and activation; success appears after the new MCU starts normally. Fixes intermittent black screens after first installation and invalid-parameter errors during online downloads. Update-message line breaks no longer appear as question marks.
+
+### G3 live cloud readings
+
+When LAN and MQTT are both connected, cloud cards and details use the newer sensor readings, preventing an older LAN snapshot from leaving G3 with no data. The G3 detail page is selected by hardware identity.
+
+### G3 sensor calibration
+
+Adds factory CO₂ 400 ppm and TVOC calibration controls. The WebUI explains warmup and reference conditions, reports sampling, command transmission and acknowledgement, and permits cancellation before transmission. Complete manufacturer conditions for TVOC calibration remain unpublished and are identified in the UI.
+
+### Hub request scheduling and HomeKit recovery
+
+Fix HTTP / UDP receipt matching, busy handling and device-state refresh with bounded temporary memory and waiting queues. Expired or other-device responses cannot replace current state, and issued controls are not automatically replayed. Complete capability and valid-sensor mapping for S30, A1 fresh-air variants and G3.
+
+### Hub metering and Apple Home display support
+
+Hub web pages show TC1 power and S30 voltage, current, power and energy, clearing invalid or expired readings. HAP exposes whole-device W / kWh through Eve custom characteristics. Apple Home does not display these custom readings; third-party clients supporting them can read the data.
+
+### G3 media, push and display policies
+
+Matching v1.0.0 ESP32 firmware, screen MCU and WebUI support JPEG / MJPEG media, URL sources and upload / push workflows, notification queues and expiry, and display policies. Check capabilities, capacity and digests before uploading or activating resources. Use pinned screen, recovery and font assets from the same release.
+
+### Changelog from v0.9.27
+
+- **M1**. Edit or reset the two formaldehyde and PM2.5 thresholds in the WebUI. The separate v0.9.3 sensor controller added four alarm sounds and a custom RTTTL melody that can be imported, previewed or used for alarms.
+- **Daikin G1/G2 platform**. Adds CO₂ diagnostics and reference calibration, CM1106 compatibility fixes and factory-style temperature and humidity compensation. The default temperature offset subtracts 4.9 °C. Relative humidity uses the compensated temperature. Both adjustments are available in the WebUI.
+
+#### Original notes by version
+
+[v0.9.27](https://phicomm-io.github.io/releases/v0.9.27/notes.md) · [v1.0.0-rc](https://phicomm-io.github.io/releases/v1.0.0-rc/notes.md) · [v1.0.0-rc.1](https://phicomm-io.github.io/releases/v1.0.0-rc.1/notes.md) · [v1.0.0-rc.2](https://phicomm-io.github.io/releases/v1.0.0-rc.2/notes.md) · [v1.0.0-rc.3](https://phicomm-io.github.io/releases/v1.0.0-rc.3/notes.md) · [v1.0.0-rc.4](https://phicomm-io.github.io/releases/v1.0.0-rc.4/notes.md) · [v1.0.0-rc.5](https://phicomm-io.github.io/releases/v1.0.0-rc.5/notes.md) · [v1.0.0-rc.6](https://phicomm-io.github.io/releases/v1.0.0-rc.6/notes.md) · [v1.0.0-rc.7](https://phicomm-io.github.io/releases/v1.0.0-rc.7/notes.md) · [v1.0.0-rc.9](https://phicomm-io.github.io/releases/v1.0.0-rc.9/notes.md)
+
+## v1.0.0-rc.9
+
+RC9 is a release candidate. These notes cover all changes since RC7, the previous public candidate, including the fixes introduced at the RC8 tag. Back up your settings and select the image for your model and variant.
+
+- **TC1 and S30M-V1B power displays**. Devices report the sample age and reporting interval with each power reading. The home page keeps the last reading between reports and shows a dash after two reporting intervals, 10 seconds on TC1 and 30 seconds on S30M-V1B.
+
+- **TC1 network memory headroom**. Reserve 8 KiB of memory for networking and the real-time operating system.
+
+- **HTTP, MQTT, and LAN discovery memory use**. Size device capability caches to the encoded data and reduce copies when serving HTTP and MQTT status replies. Reuse MQTT send buffers and defer LAN discovery buffer allocation until the network is ready.
+
+- **A1 control from Home Assistant**. Restore Home Assistant command delivery to A1 when linkage topics are in use.
+
+- **Daikin G3 wireless migration**. Mark the temporary MQTT root certificate as a CA so the stock device accepts it. Wireless migration requires stock ESP32 firmware that can download a root certificate, as verified on V01.02.00. Use serial installation for older builds without that capability.
+
+- **Daikin G3 Wi-Fi recovery and network changes**. Improve reconnection after a configured device drops off Wi-Fi. Test new credentials and obtain an IP address before saving them. A timeout or save failure restores the previous settings.
+
+- **Daikin G3 stock provisioning and MCU handshake**. Restore support for the verified stock provisioning flow. The ESP32 supplies a compatible gateway identity to the stock MCU when no original gateway identity is saved.
+
+- **Daikin G3 screen update guide**. Document the WebUI requirements, image checks, and recovery steps for common failures. Open the G3 device page directly over the LAN and select the screen image that matches the ESP32 release.
+
+## v1.0.0-rc.7
+
+### Post-publication additions
+
+The following entries complete the RC6-to-RC7 source audit.
+
+- **Recover stalled S30M-V1B links**: Recover when Wi-Fi remains associated but unicast reception stalls and the device becomes unreachable, using gateway checks and bounded reconnects owned by the Wi-Fi service.
+
+- **Nonblocking S30M-V1B link checks**: Keep link-health checks from blocking LAN reception when the TCP/IP queue is full, including under high-rate UDP reads.
+
+- **S30M-V1B online update checks**: Add online version checks, update status and native RBL updates, checking model, image size and SHA-256 while retaining STOCK_UA/RBL formats.
+
+- **Prevent premature SDK resets on TC1**: Disable the separate SDK EasyLink button callback so a roughly three-second hold cannot erase parameter partitions before the community firmware handles its five- and ten-second reset gestures.
+
+- **Correct default names and displayed models**: Use actual product models in page titles, default names and discovery; migrate old defaults while preserving custom names. S30M-V1B no longer exposes OpenBK or its module name as its product name.
+
+- **Fix G3 weather requests and memory use**: Correct weather-provider requests and certificate configuration, reduce response-parsing memory pressure and allow enough time for Open-Meteo TLS handshakes to improve weather availability.
+
+- **Restore TLS verification after camera changes**: Clear the lingering insecure state on a reused camera connection so switching back to an HTTPS source that requires verification re-enables certificate checks.
+
+- **Fix UART handoff during G3 screen updates**: Drain old media before raw screen-OTA handoff, reject business replies and late video frames during transfer, and return to boot baud after acknowledged MCU restarts. The separate warm-OTA corruption issue on some devices remains unresolved.
+
+- **Reduce G3 rendering and transport overhead**: The matching screen MCU improves JPEG, transparent overlays, DMA and incremental rendering, while reducing idle polling overhead. Camera frame rate still depends on image size and screen throughput; the matching screen MCU needs a separate update.
+
+
+**RC7 is a release candidate with cumulative changes since RC6. Back up configuration and select the matching model and variant.**
+
+### Upgrade scope and separate MCUs
+
+RC7 includes the effective additions and fixes since RC6. Back up configuration and select the matching model and variant. Wi-Fi OTA does not automatically update the M1 sensor MCU or G3 screen. The new M1 CRC fix belongs to a separate, unreleased sensor MCU update and is not bundled in this Wi-Fi firmware. Migration from stock M1 17.x remains discouraged; G1 compatibility remains unconfirmed.
+
+### Hub scheduling and HomeKit recovery
+
+Improve hub read/write scheduling, capability caching, device liveness and errors, and fix HomeKit pairing and service recovery. The embedded broker is removed: LAN peers use paired UDP and upstream MQTT uses an external broker. The optional HomeKit bridge remains experimental and off by default; Matter is not included. Trim hub frontend resources to fit the stock OTA capacity limit.
+
+### Hub metering and Home display
+
+Complete model, name, metering and Home service mappings for TC1, S30, A1 and air sensors. Power updates do not refresh other sensors’ sample timestamps, preventing repeated status from keeping old readings alive.
+
+### M1 memory and MCU upload buffers
+
+Reduce M1 decoder copies and release sensor-MCU upload buffers after transfer, retaining the existing MCU update protocol and verification.
+
+### Factory-informed sensor compensation and calibration
+
+Apply verified factory calibration, compensation and initialization behavior to M1 and Daikin G2/G3 while retaining raw data and validity checks. Offsets, restoration and reset follow model capabilities; M1 MCU-side changes still require a separate update. Software compensation does not replace reference-gas calibration.
+
+### PM sleep and true sample age
+
+Daikin G2 supports scheduled PM shutdown and resume. PM samples retain their true age within the declared lifetime, up to 120 seconds by day or one hour at night; short communication timeouts still apply. M1, LAN, hub and frontend forwarding or repeated replies no longer make old samples appear new.
+
+### G3 media, push and notification queues
+
+Complete JPEG/MJPEG, URL sources, upload and push flows with stable notification updates, queue policies and independent expiry. Resource upload and activation check capabilities, capacity and digests. Camera streaming preserves the in-flight frame and replaces queued old frames with the latest complete frame to reduce backlog.
+
+### Camera position and region fitting
+
+Open the existing camera widget from camera settings to adjust position, size and picture fit. Full-row cameras fill the region width; contain mode aligns to the top while cover remains centered. Web preview and the matching screen renderer agree.
+
+### Selectable home and per-page standby
+
+Choose the page reached by double tap and set each page’s battery/external-power idle delays and brightness. Pages without overrides inherit global settings; weekly plans retain priority. Stable page IDs survive reordering and deleted references are pruned. Older screens expose only supported settings; policy revisions advance only for actual changes.
+
+### TVOC warmup countdown and duration
+
+Show measured warmup remaining time and select factory automatic timing or a custom 1–60 minutes; skipping is rejected. Changes use elapsed measurement time without restarting measurement or fabricating valid readings. Identified warming hardware can complete startup loading; unknown/offline states show no misleading countdown. ESP persists and replays settings on a new screen session; manual calibration timing remains separate.
+
+### UART loss recovery and bounded status memory
+
+After observed UART overrun or receive-ring loss, the receive owner discards fragments and resynchronizes at a boundary while preserving CRC, session and sequence validation. Maintenance queries accept v3/v4 diagnostics; extra loss counters stay out of ordinary status. Reduce status-encoding memory peaks during video.
+
+### Time synchronization fallback
+
+Add time.windows.com as a third NTP source. After complete power loss, time waits for network synchronization and weather starts fetching once time is valid; synchronized time and weather are then delivered to the screen.
+
+### Known G3 warm-OTA issue
+
+Some devices stall or show garbled output during screen-MCU warm-OTA installation and need complete power removal from both USB and battery before restart. Removing USB alone or restarting only ESP is not complete power removal. The final candidate screen-MCU build still awaits device acceptance. UART remains at 115200 by default; high-baud and high-frame-rate experiments are not a reliability guarantee. Retain recovery access and backups before updating.
+
+### Download and update asset verification
+
+Update migration guides and model-specific downloads with selected image version, variant and digest checks. S30 retains native RBL/STOCK_UA images. G3 screen, recovery, font and ESP resources have separate pinned provenance; do not mix assets from other models or releases.
+
+## v1.0.0-rc.6
+
+**RC6 is a release candidate. The stable channel remains v0.9.27. Back up configuration; update ESP32 and screen MCU separately.**
+
+### Daikin G3 screen and sensor support
+
+Adds ESP32 firmware and a separate screen MCU release for BRY88BBA15G. Supports the stock MCU and current RC6 extensions, sensor readings, battery status, RTC synchronization, touch page navigation, module control and a startup maintenance window.
+
+### Screen composition, weather and reminders
+
+Compose clocks, readings, text, line and stacked charts, weather and reminders with a preview at the real screen aspect ratio. Includes six themes, per-widget colors, wallpaper, language, brightness and weekly dimming. Font resource failures degrade display while communication and recovery services remain available. New layouts (rows × columns): weather 1×4 and 2×4, clock 1×4, and reading 1×2, with matching WebUI and MCU rendering.
+
+### Online updates for ESP32, screen and font
+
+ESP32 can check and install signed updates from GitHub, China and global mirrors; RC builds use a separate candidate channel. Screen applications and fonts can be checked, downloaded and verified from the LAN resource page; large screen uploads require direct LAN access. Wireless migration updates ESP32 first while preserving the stock screen, then optionally installs the community screen application directly while preserving the stock boot region. Get matching tools and firmware from the current RC6 download page, or use a newer compatible release.
+
+### M1 clock recovery retries
+
+Retries transient MCU clock readback failures within a bound and schedules network time retries independently, reducing clock desynchronization after temporary communication failures.
+
+### S30 schedules, power automation and stock installation
+
+Aligns S30 socket schedules and power automation with TC1 and adds a stock OTA installer using HTTP port 80 with instructions. S30 continues to use native RBL/STOCK_UA images.
+
+### Shared WebUI and G3 demos
+
+Updates shared socket automation and power refresh, adds G3 layout, brightness, weather, reminder and online update settings, and provides screen design and device WebUI demos. Daikin downloads distinguish G1/G2 from the G3 display model.
+
+### G3 NOR and wallpaper upload fixes
+
+Fixes wallpaper upload failures and the PM2.5/TVOC readings failing to resume afterward, which also blocked later OTA uploads. NOR defaults to hardware quad SFC.
+
+### G3 stock weather and Linux migration
+
+With the stock screen MCU, ESP32 converts real current weather into factory temperature, humidity and condition fields; outdoor PM2.5 remains missing. Adds Linux Bluetooth provisioning and documents the actual STA MAC, 2.4 GHz Wi-Fi and factory gateway responses for wireless migration. Fixes missing weather caused by TLS handshake timeouts with the ESP32 running at 80 MHz.
+
+### G3 startup and online update load
+
+ESP32 follows the stock 10–80 MHz dynamic frequency and automatic light-sleep policy, closing the recovery access point after Wi-Fi stabilizes. The MCU waits in shallow sleep while idle and coordinates ESP32 wake. The screen loads fonts before enabling sensors to reduce concurrent startup load. Fixes OTA preparation failures and interrupted uploads. Consecutive updates work while the screen runs normally, with sensors resuming afterward.
+
+### G3 charging and network icons
+
+The battery icon shows a lightning mark while powered by USB. A Wi-Fi icon replaces the network dot and shows a slash while offline. Corrects the external-power and battery screen-timeout selection and keeps the WebUI preview aligned with the display. Fixes the charging icon remaining on after USB is disconnected.
+
+### G3 long-press shutdown
+
+Fixes immediate restart after a long-press shutdown. Shutdown waits for key release; when USB keeps the MCU powered, a new press of about 2 seconds turns it on. Short-press paging and wake remain available. A sustained press from a sleeping display now shuts down instead of only waking it. Long-press shutdown and restart also work in minimal recovery with a black display; power-key shutdown is disabled during firmware transfer.
+
+### G3 direct screen installation from the WebUI
+
+Both first installation from stock screen firmware and later community updates support online installation or file upload. One confirmation starts verification, transfer and activation; success appears after the new MCU starts normally. Fixes intermittent black screens after first installation and invalid-parameter errors during online downloads. Update-message line breaks no longer appear as question marks.
+
+### G3 live cloud readings
+
+When LAN and MQTT are both connected, cloud cards and details use the newer sensor readings, preventing an older LAN snapshot from leaving G3 with no data. The G3 detail page is selected by hardware identity.
+
+### G3 sensor calibration
+
+Adds factory CO₂ 400 ppm and TVOC calibration controls. The WebUI explains warmup and reference conditions, reports sampling, command transmission and acknowledgement, and permits cancellation before transmission. Complete manufacturer conditions for TVOC calibration remain unpublished and are identified in the UI.
+
+Known issue: An ESP32 task watchdog reset was previously observed while reading multiple screen configuration items. Its cause remains under investigation.
+
+[RC6 downloads](https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0-rc.6) · [G3 installation](https://phicomm-io.github.io/guides/en/daikin-g3-guide.html)
+
+## v1.0.0-rc.5
+
+**RC builds are Beta releases; the stable channel remains v0.9.27.** This candidate fixes authentication, transport and web issues found during rc.4 qualification. The reissue also includes S30 power restoration, power automation and M1 readings, plus TC1 power rules. Back up settings before upgrading, and update the matching frontend with device firmware.
+
+### Shared device and hub authentication
+
+The DAIKIN hub uses the device WebUI administration password and session instead of a separate account password. With no password it opens directly. Refreshing or switching between the control and hub pages in the same tab reuses the session; sign-out and password changes clear it. Existing hub usernames, devices, pairing and forwarding settings are retained. The old hub password is retired, while the username remains the topic namespace. UDP pairing and external MQTT broker authentication remain separate.
+
+### Hub device state, power and HomeKit readings
+
+The hub reads paired-device state and sends controls over HTTP-to-UDP; the browser only needs to reach the hub. TC1 list cards no longer briefly hide power when a new reading arrives, and hide expired meter readings. M1 prioritizes the initial state and restores supported controls after a failed first capability read. HomeKit uses M1 sensor-validity flags for temperature, humidity and PM2.5. Requests are serialized and coalesced, with device identity and response-ID checks. Stale replies cannot replace another device, and issued writes are never automatically replayed. Remote pages expose supported controls and diagnostics. Use the target device’s local page for network settings, authentication, automation, upgrades and backups.
+
+### Device names and HomeKit synchronization
+
+Devices expose a dedicated name.set command that changes only the name. The hub publishes confirmed device names to HomeKit. Clients that write ConfiguredName can rename the device; the displayed name updates after persistence and readback succeed. Both the hub and target device need rc.5 for two-way synchronization. Existing pairings and device identities are retained. Ordinary renames in Apple Home are client-local aliases and are not sent to the hub as device rename commands.
+
+### HTTP authorization and control receipts
+
+HTTP checks credentials again while queued, at execution and at reply delivery. Requests cannot retain old permissions after sign-out, expiry or a password change. Control receipts use bounded reservations, and TC1 prepares reply space before execution. Packet reception, local buttons and MQTT heartbeats keep their own scheduling. A1/M1 diagnostics report the actual requested TCP connection limit.
+
+Fix hub restarts caused by excessive main-loop stack use when processing HomeKit data.
+
+### TC1 MQTT and S30 binary LAN fixes
+
+TC1 periodic telemetry runs on the MQTT owner thread to reduce contention. S30 uses the shared typed UDP v4 parser, password pairing, atomic authentication persistence and bounded receipts. A rejected optional SENSOR subscription no longer disconnects the main MQTT connection and retries with backoff. The cloud backend permits the exact S30 SENSOR command topic while rejecting cross-account and wildcard subscriptions.
+
+### Consistent hub pairing storage and routing
+
+The hub commits pairing credentials and the confirmed UDP route together. Failed storage does not activate a route, and temporary password writes are removed. Legacy configuration storage is reclaimed while retaining valid settings and pairing data.
+
+### Web state and UTC settings
+
+Fix stale snapshots after a state-generation change, and fetch the corresponding complete state after saving settings. A UTC offset of zero displays and saves correctly instead of becoming UTC+8.
+
+### S30 power restoration, power rules and M1 readings
+
+S30 adds off, on and restore power-on modes and up to eight local power rules. Power strictly above or below a threshold for the specified number of seconds triggers switching; zero seconds means immediate triggering. Rules need neither MQTT nor a synced clock, and local buttons take priority. MessagePack schema 3 publishes voltage, current, power and energy metadata and readings for M1 devices on the same external broker and account without an open web page. Restore uses the last saved output; rule timers restart after reboot.
+
+### TC1 local power-condition automation
+
+TC1 adds up to eight total-power rules targeting one or all outlets, with above/below thresholds and immediate or sustained triggering. Each continuous matching condition triggers once and rearms after the condition clears. Invalid samples interrupt timing, and local buttons take priority. Existing timed tasks and binary backup layouts are retained.
+
+### S30 Wi-Fi scanning and settings migration
+
+Fix S30 scan-result bounds, allocation release and STA state handling, and defer reboot until settings are saved. The distinct PBL4 layout imports recognized PBL1/2/3 records while retaining networks, administration password, inbound and outbound pairing, names, meter multipliers and energy. MQTT cleanup retains authentication and ACL failure reasons for troubleshooting.
+
+### Web update availability and upgrade path
+
+Online updates show Install only after a successful check identifies an available version, and recheck availability on click. Up-to-date, failed or incomplete results cannot start installation. The change confirmation remains, with guidance to upgrade 0.9.x through 1.0.0 before later stable releases.
+
+### Limitations
+
+- M1 and TC1 may still return busy with many concurrent pages; extreme concurrency can also reset M1 connections. Keep ordinary status reads near five seconds.
+- The hub may also return busy while querying several devices in succession. The page keeps existing content and updates it after a subsequent read succeeds.
+- S30 uses native RBL/STOCK_UA files. Other models require the matching signed OTA image and variant. An M1 Wi-Fi update does not update its sensor controller. HomeKit bridging remains experimental.
+
+[RC5 downloads and checksums](https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0-rc.5) · [Device installation and operation guides](https://phicomm-io.github.io/en/)
+
+## v1.0.0-rc.4
+
+**RC releases are Beta builds. The stable channel remains on v0.9.27.** RC4 integrates the selected binary communication, cached state, hub and web optimizations and adds S30-V1B. Back up settings first. Device firmware, the M1 sensor controller, web frontend and cloud platform are released separately.
+
+### Use binary HTTP, device MQTT and UDP interfaces
+
+Device business APIs default to MessagePack with typed parameter views and direct output. Legacy JSON business interfaces are removed; Home Assistant keeps a separate compact JSON path. Use the matching frontend and a discovery-aware cloud platform; migrate custom JSON clients.
+
+### Cache complete business state and separate diagnostics
+
+The complete business snapshot remains available. Changes are coalesced before encoding and unchanged snapshots are reused. Read runtime, HTTP, panel and serial diagnostics on demand with diagnostics.get and shared numeric field IDs, skipping absent fields. Native MQTT and HA track delivery separately; command receipts remain independent.
+
+### Coordinate reads and retain content during tab changes
+
+The shared HTTP queue coalesces reads, prioritizes writes and bounds confirmation. It cancels stale reads and isolates late responses without cancelling issued writes. Automation pages retain existing content and unsaved forms and apply grouped updates atomically. Login layout and busy/503 handling are corrected. A1 animates locally; ordinary A1/M1 state reads run about every five seconds with brief faster confirmation after control.
+
+### Correct busy errors and MQTT memory fallback
+
+A1 distinguishes invalid parameters, revision conflicts and storage failures from resource contention. MQTT buffer-shrink failure handling preserves subscriptions and avoids replaying retained work. TC1 accepts embedded NUL bytes in binary MQTT messages. HTTP queues at most two waiting requests and returns bounded overload errors.
+
+### Discover with mDNS and communicate over paired UDP
+
+LAN business uses shared binary packets and bounded parsing. It supports administration-password pairing and existing MQTT-granted sensor sessions. Synchronous requests borrow input only during processing; asynchronous work owns its data. Shared mDNS/UDP logic reduces duplication while retaining discovery, pairing and rediscovery.
+
+### Replace the embedded hub broker with mDNS and UDP
+
+The hub discovers devices with mDNS, pairs and communicates over UDP, and provides shared web management. Upstream MQTT, Bemfa and experimental HomeKit bridging remain available. Local Home Assistant and MQTT clients must use an external broker. Pair storage, forwarding ownership/correlation, bounded queues and idle HTTP reclamation are corrected. The former embedded broker is no longer a LAN endpoint.
+
+### Optional web authentication and protected configuration migration
+
+An unset administration password permits direct web access without consuming login sessions. Configured passwords use token sessions while retaining admin Basic access. Password changes, logout and restart follow device authentication rules. Recognized 0.9.x configuration layouts preserve settings during migration; unknown layouts or unsafe writes enter recovery instead of being overwritten. Back up before upgrading and follow the model-specific migration and recovery guide.
+
+### Trim resources, pin compilers and use iotcloud hostnames
+
+The matching frontend is trimmed by device capability and unused resources and formatting dependencies are reduced. MXCHIP release builds use pinned GCC14 with the existing GCC5 runtime; S30 uses GCC5. DHCP hostnames include iotcloud, the actual model and a valid factory-MAC suffix. A1/M1/TC1 protocol identities use openiot.
+
+### Add the S30-V1B metering socket and stock network installation
+
+Add ORVIBO S30-V1B (BL2028N/BK7231N/HLW8032) using the shared web UI and binary HTTP/MQTT/UDP services. It provides outlet control, power, voltage, current, energy and persistent meter multipliers. Native RBL and STOCK_UA images use the stock partition layout; write STOCK_UA at 0x11000. First network installation from stock 2M.1220 was physically verified; configure Wi-Fi again on community first boot. The AP retains S30M_V1B_. See the operation guide for LEDs and release-triggered 5/10-second recovery. Web OTA accepts a URL only.
+
+### Downloads and validation limits
+
+- [RC4 firmware and checksums](https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0-rc.4) · [S30-V1B network and UART installation](https://phicomm-io.github.io/guides/en/s30-flash.html) · [Operation, LEDs and multipliers](https://phicomm-io.github.io/guides/en/s30-guide.html). S30 native files do not use the signed envelopes of other products. Select the correct model, variant and layout.
+
+## v1.0.0-rc.3
+
+**Beta release; v0.9.27 is the stable version.** rc.3 adds alternative A1 recovery sequences on top of rc.2 and retains the features and fixes of earlier candidates.
+
+### New in rc.3: alternative A1 recovery sequences
+
+- Some original A1 touch panels report release after about 2–3 seconds of continuous contact, preventing the existing 5 / 10 second recovery holds. This release adds Wi-Fi button alternatives: two short taps, then hold the third touch for 1–2 seconds and release to reset networking; three short taps, then hold the fourth touch for 1–2 seconds and release to factory reset.
+- Release each short tap and leave less than 0.3 seconds between touches. Hold the final touch for at least 1 second and less than 5 seconds; recovery runs only when the panel reports release. The sequences bypass child lock and consume their preceding taps and final hold without executing custom actions. Existing on-release recovery holds remain: 5 to less than 10 seconds resets networking; at least 10 seconds performs a factory reset.
+- A network reset requires Wi-Fi setup again; factory reset clears user settings. Follow [A1 recovery](https://phicomm-io.github.io/guides/en/a1-guide.html#recovery-gestures) and ensure you can set up Wi-Fi again.
+
+### rc.3 matching components
+
+- Wi-Fi firmware, the M1 sensor controller, frontend and platform are released separately. To test M1 v1 features, use Wi-Fi v1.0.0-rc.3, the separate sensor-controller v1.0.0-rc and the matching frontend; ordinary Wi-Fi OTA does not update the controller. HomeKit HAP remains experimental; Matter is unavailable.
+
+### Retained from v1.0.0-rc.2 (complete historical notes)
+
+**Beta release.** The third v1.0.0 candidate fixes M1 configuration recovery and web recovery controls, retaining the features and interfaces of rc.1.
+
+#### M1 configuration recovery
+
+- When an incompatible configuration requires explicit clearing, a network-only reset no longer reports success or sends a success acknowledgement to the controller. The original storage remains preserved; explicitly confirm a full clear in the web page before setting up Wi-Fi again.
+- Full clearing still checks the actual storage commit. Failed commits retain recovery and allow retrying; uncertain commits continue blocking writes.
+
+#### Web recovery controls
+
+- Fix the full interface's unmounted restart and recovery page, which hid the clearing controls.
+- Full and minimal setup pages re-read configuration state during recovery, wait for restart after clearing, and retire the old migration warning after reconnecting. Wi-Fi setup can continue in the same tab; ordinary refreshes preserve unsaved input.
+- Accepted clearing requests show a restart wait and prevent duplicate submissions. If recovery persists after restarting, the page explicitly reports an unconfirmed clear and allows retrying.
+
+#### Known limitations
+
+- Unknown third-party configuration layouts still require an explicitly confirmed clear and reconfiguration.
+- The A1 Wi-Fi touch-key long-press issue remains under investigation.
+
+### Retained from v1.0.0-rc.1 (complete historical notes)
+
+The second v1.0.0 release candidate retains the features of the published v1.0.0-rc. This section lists the generic numeric sources, DAIKIN hub and web-entry changes. Support for the hub’s own sensors in HomeKit is retained from the published RC.
+
+#### DAIKIN hub device list
+
+- The hub automatically appears in its own device list, where its local sensors and device settings are accessible. The self entry does not consume any of the 12 external-device slots and cannot be removed or registered again as an external device.
+
+#### Local management and variant conversion
+
+- Initial hub setup and local management no longer require a device web password to be configured first. An existing web password must still be authenticated, and the local hub account keeps its separate login password.
+- A new full image advertising conversion support can switch through its LAN web page using a matching signed hub image and explicit confirmation, without first setting a web password. An existing password still requires authentication. Model, signature and installed OTA-slot checks remain in force, network settings are retained, ordinary updates remain variant-isolated, and direct hub-to-full OTA is unsupported.
+
+#### HomeKit status display
+
+- After changing the HomeKit switch or resetting pairing, the page continues checking status while the hub restarts, shows the current state when the service returns, and prompts for sign-in if the session expires. It does not replay the change or reset request, or display stale pairing codes while waiting.
+
+#### Generic numeric sources
+
+- Devices publish arbitrary field IDs using sensor-data schema 2, with a name, type, unit, value, validity flag and reading age (`name/type/unit/value/valid/age_ms`). TC1 power, A1 effective main-fan output, and DAIKIN and M1 sensor readings declare `number`. A1 output is 0–100%, not RPM. Invalid values use `null` instead of a fabricated zero.
+- M1 display-profile schema 4 selects a source by device and field, rather than adapting to its model. New numeric fields do not need another model mapping. M1 accepts only `number` fields matching the configured type and unit. Missing, invalid, `unknown` or other nonnumeric fields revoke the old reading; the protocol reserves future type extensions.
+
+Readings retain the existing boot identifier (`boot`), sequence number (`sequence`) and `age_ms` freshness checks to distinguish data across restarts, duplicate messages and expired readings.
+
+Sensor data now uses schema 2 and M1 display profiles use schema 4, without compatibility with the corresponding v1.0.0-rc interfaces. Custom clients must follow the RC1 protocol and use the matching frontend.
+
+[Features since 0.9.27, device guides and downloads](https://phicomm-io.github.io/). Candidates and stable releases are shown separately. This section does not replace the complete notes for the published v1.0.0-rc.
+
+### Retained from v1.0.0-rc (complete historical notes)
+
+The v1.0.0 release candidate includes companion updates for device firmware, the M1 sensor MCU, WebUI and cloud platform.
+
+#### General and platform
+
+- Device pages, the management platform, provisioning pages and service messages support Simplified Chinese / English. A separately saved device language controls MQTT / Home Assistant discovery names; changing it preserves entity identifiers and topics.
+- Keep the existing interface style. “Local connection” uses a button that expands the device IP and password inputs when selected.
+- New cloud usernames and MQTT aliases must contain 3–32 ASCII letters, digits, underscores, dots or hyphens. Existing long accounts can still sign in and add a short MQTT alias; email sign-in is handled separately.
+
+#### M1 sensors, buttons and display
+
+- Show the Wi-Fi module and sensor MCU versions separately, or unknown when unavailable. **The open-source sensor MCU is recommended primarily for stock 11.x users; migration from 17.1.2.3 / 17.x is not recommended yet.** Wi-Fi OTA does not also update the sensor MCU.
+- Add PM2.5 spike suppression and adaptive smoothing, following sustained increases quickly while retaining raw sensor-frame queries.
+- Formaldehyde and PM2.5 threshold buzzer alarms can be enabled independently and are off by default. They are controlled separately from indicator colors, wake alarms and manual sound previews.
+- With the matching new open-source sensor MCU, a single press toggles the screen. A double press only stops an alarm while it is ringing; otherwise, when configured, it switches both regions between original and user readings. Release after holding for at least 3 seconds but less than 10 to provision Wi-Fi again while retaining MQTT and other settings. Hold for 10 seconds to restore factory settings while retaining the controller’s independently stored music. Both MCUs restart after settings are saved; these actions also work offline.
+- Configure independent sources, expiry times and colors for the formaldehyde and PM2.5 regions at the same time: local sensors, other sensors using the same MQTT account and broker, TC1 power, DAIKIN readings, A1 effective main-fan output percentage, and API / manual writes. A1 output is 0–100%, not RPM.
+- The PM2.5 region displays a three-digit integer. The formaldehyde region supports integers, automatic scaling in thousands, two decimal places, one decimal place with a trailing zero, and fixed division by 1000. Show or hide the original labels and units independently. Each region’s nine lamp segments can be set individually or colored automatically using thresholds on the original physical value. The fixed glass units remain µg/m³ and mg/m³.
+- Add the `display_profile.get/set` and `display_value.set` APIs. Direct writes specify a `0–999` number, decimal point, label and unit flags, and all nine lamp segments without source conversion or threshold coloring. The PM region rejects decimal points. Each region independently restores its original reading on expiry; immediate clearing and configuration-revision checks are supported. New configurations accept colon-separated or contiguous MAC addresses in either letter case.
+
+#### DAIKIN hub variant
+
+- Add a separate `hub` variant with a local account, device management and hub settings alongside DAIKIN sensor functions, configurable directly through the WebUI.
+- Provide an MQTT broker over TCP `1883` and WebSocket `9001/mqtt` for LAN devices and Home Assistant using a local account. The hub can also act as an upstream MQTT client, forward events in both directions as configured, and map and forward devices to Bemfa.
+- Offer optional **HomeKit HAP bridging (experimental and off by default)** for TC1’s six switches, the A1 fan / light, and available valid sensors on M1 / DAIKIN in Apple Home. Matter is not included.
+- A new `full` build that advertises conversion support can switch to the hub using the local web password, a signed `hub` image that fits the available capacity, and explicit confirmation, while retaining network settings. Normal OTA continues to distinguish variants; direct `hub → full` OTA is not supported.
+
+#### Configuration, updates and development
+
+- Add full LAN configuration backup / restore protected by the web password, validating the model, variant and configuration version first. Retain supported migration paths for older configurations. Unsupported configurations enter a recovery mode that requires confirmation and preserves the original storage. M1 sensor MCU music and HomeKit pairing data are stored separately and excluded from ordinary Wi-Fi configuration backups.
+- TC1 / A1 / M1 update pages can display and compute differences across versions directly. Unavailable information is explained and requires additional confirmation. M1 probes for new display capabilities before enabling them and retains compatible paths for the old APIs / UART.
+- A1 / M1 EMW3080 release images lower the memory allocation reserve to 8 KiB.
+- Organize CI, Issue / PR templates and contribution guidelines, covering interfaces, configuration migration and pinned dependencies across repositories. Archive v0.9.x; maintained code uses GPL-3.0, with third-party licenses retained.
+- Keep user documentation organized by M1 / A1 / TC1 / DAIKIN for installation, updates, use and recovery, with the existing Pages style. Publish interfaces, protocols, configuration compatibility and examples together in the [developer documentation](https://phicomm-io.github.io/iotcloud-community-protocols/en/).
+
+[Documentation and downloads by device](https://phicomm-io.github.io/en/) · [M1 sensor MCU update guide](https://phicomm-io.github.io/guides/en/m1-mcu-update.html)
+
+## v1.0.0-rc.2
+
+**Beta release.** The third v1.0.0 candidate fixes M1 configuration recovery and web recovery controls, retaining the features and interfaces of rc.1.
+
+### M1 configuration recovery
+
+- When an incompatible configuration requires explicit clearing, a network-only reset no longer reports success or sends a success acknowledgement to the controller. The original storage remains preserved; explicitly confirm a full clear in the web page before setting up Wi-Fi again.
+- Full clearing still checks the actual storage commit. Failed commits retain recovery and allow retrying; uncertain commits continue blocking writes.
+
+### Web recovery controls
+
+- Fix the full interface's unmounted restart and recovery page, which hid the clearing controls.
+- Full and minimal setup pages re-read configuration state during recovery, wait for restart after clearing, and retire the old migration warning after reconnecting. Wi-Fi setup can continue in the same tab; ordinary refreshes preserve unsaved input.
+- Accepted clearing requests show a restart wait and prevent duplicate submissions. If recovery persists after restarting, the page explicitly reports an unconfirmed clear and allows retrying.
+
+### Known limitations
+
+- Unknown third-party configuration layouts still require an explicitly confirmed clear and reconfiguration.
+- The A1 Wi-Fi touch-key long-press issue remains under investigation.
+
+## v1.0.0-rc.1
+
+The second v1.0.0 release candidate retains the features of the published v1.0.0-rc. This section lists the generic numeric sources, DAIKIN hub and web-entry changes. Support for the hub’s own sensors in HomeKit is retained from the published RC.
+
+### DAIKIN hub device list
+
+- The hub automatically appears in its own device list, where its local sensors and device settings are accessible. The self entry does not consume any of the 12 external-device slots and cannot be removed or registered again as an external device.
+
+### Local management and variant conversion
+
+- Initial hub setup and local management no longer require a device web password to be configured first. An existing web password must still be authenticated, and the local hub account keeps its separate login password.
+- A new full image advertising conversion support can switch through its LAN web page using a matching signed hub image and explicit confirmation, without first setting a web password. An existing password still requires authentication. Model, signature and installed OTA-slot checks remain in force, network settings are retained, ordinary updates remain variant-isolated, and direct hub-to-full OTA is unsupported.
+
+### HomeKit status display
+
+- After changing the HomeKit switch or resetting pairing, the page continues checking status while the hub restarts, shows the current state when the service returns, and prompts for sign-in if the session expires. It does not replay the change or reset request, or display stale pairing codes while waiting.
+
+### Generic numeric sources
+
+- Devices publish arbitrary field IDs using sensor-data schema 2, with a name, type, unit, value, validity flag and reading age (`name/type/unit/value/valid/age_ms`). TC1 power, A1 effective main-fan output, and DAIKIN and M1 sensor readings declare `number`. A1 output is 0–100%, not RPM. Invalid values use `null` instead of a fabricated zero.
+- M1 display-profile schema 4 selects a source by device and field, rather than adapting to its model. New numeric fields do not need another model mapping. M1 accepts only `number` fields matching the configured type and unit. Missing, invalid, `unknown` or other nonnumeric fields revoke the old reading; the protocol reserves future type extensions.
+
+Readings retain the existing boot identifier (`boot`), sequence number (`sequence`) and `age_ms` freshness checks to distinguish data across restarts, duplicate messages and expired readings.
+
+Sensor data now uses schema 2 and M1 display profiles use schema 4, without compatibility with the corresponding v1.0.0-rc interfaces. Custom clients must follow the RC1 protocol and use the matching frontend.
+
+[Features since 0.9.27, device guides and downloads](https://phicomm-io.github.io/). Candidates and stable releases are shown separately. This section does not replace the complete notes for the published v1.0.0-rc.
+
+## v1.0.0-rc
+
+The v1.0.0 release candidate includes companion updates for device firmware, the M1 sensor MCU, WebUI and cloud platform.
+
+### General and platform
+
+- Device pages, the management platform, provisioning pages and service messages support Simplified Chinese / English. A separately saved device language controls MQTT / Home Assistant discovery names; changing it preserves entity identifiers and topics.
+- Keep the existing interface style. “Local connection” uses a button that expands the device IP and password inputs when selected.
+- New cloud usernames and MQTT aliases must contain 3–32 ASCII letters, digits, underscores, dots or hyphens. Existing long accounts can still sign in and add a short MQTT alias; email sign-in is handled separately.
+
+### M1 sensors, buttons and display
+
+- Show the Wi-Fi module and sensor MCU versions separately, or unknown when unavailable. **The open-source sensor MCU is recommended primarily for stock 11.x users; migration from 17.1.2.3 / 17.x is not recommended yet.** Wi-Fi OTA does not also update the sensor MCU.
+- Add PM2.5 spike suppression and adaptive smoothing, following sustained increases quickly while retaining raw sensor-frame queries.
+- Formaldehyde and PM2.5 threshold buzzer alarms can be enabled independently and are off by default. They are controlled separately from indicator colors, wake alarms and manual sound previews.
+- With the matching new open-source sensor MCU, a single press toggles the screen. A double press only stops an alarm while it is ringing; otherwise, when configured, it switches both regions between original and user readings. Release after holding for at least 3 seconds but less than 10 to provision Wi-Fi again while retaining MQTT and other settings. Hold for 10 seconds to restore factory settings while retaining the controller’s independently stored music. Both MCUs restart after settings are saved; these actions also work offline.
+- Configure independent sources, expiry times and colors for the formaldehyde and PM2.5 regions at the same time: local sensors, other sensors using the same MQTT account and broker, TC1 power, DAIKIN readings, A1 effective main-fan output percentage, and API / manual writes. A1 output is 0–100%, not RPM.
+- The PM2.5 region displays a three-digit integer. The formaldehyde region supports integers, automatic scaling in thousands, two decimal places, one decimal place with a trailing zero, and fixed division by 1000. Show or hide the original labels and units independently. Each region’s nine lamp segments can be set individually or colored automatically using thresholds on the original physical value. The fixed glass units remain µg/m³ and mg/m³.
+- Add the `display_profile.get/set` and `display_value.set` APIs. Direct writes specify a `0–999` number, decimal point, label and unit flags, and all nine lamp segments without source conversion or threshold coloring. The PM region rejects decimal points. Each region independently restores its original reading on expiry; immediate clearing and configuration-revision checks are supported. New configurations accept colon-separated or contiguous MAC addresses in either letter case.
+
+### DAIKIN hub variant
+
+- Add a separate `hub` variant with a local account, device management and hub settings alongside DAIKIN sensor functions, configurable directly through the WebUI.
+- Provide an MQTT broker over TCP `1883` and WebSocket `9001/mqtt` for LAN devices and Home Assistant using a local account. The hub can also act as an upstream MQTT client, forward events in both directions as configured, and map and forward devices to Bemfa.
+- Offer optional **HomeKit HAP bridging (experimental and off by default)** for TC1’s six switches, the A1 fan / light, and available valid sensors on M1 / DAIKIN in Apple Home. Matter is not included.
+- A new `full` build that advertises conversion support can switch to the hub using the local web password, a signed `hub` image that fits the available capacity, and explicit confirmation, while retaining network settings. Normal OTA continues to distinguish variants; direct `hub → full` OTA is not supported.
+
+### Configuration, updates and development
+
+- Add full LAN configuration backup / restore protected by the web password, validating the model, variant and configuration version first. Retain supported migration paths for older configurations. Unsupported configurations enter a recovery mode that requires confirmation and preserves the original storage. M1 sensor MCU music and HomeKit pairing data are stored separately and excluded from ordinary Wi-Fi configuration backups.
+- TC1 / A1 / M1 update pages can display and compute differences across versions directly. Unavailable information is explained and requires additional confirmation. M1 probes for new display capabilities before enabling them and retains compatible paths for the old APIs / UART.
+- A1 / M1 EMW3080 release images lower the memory allocation reserve to 8 KiB.
+- Organize CI, Issue / PR templates and contribution guidelines, covering interfaces, configuration migration and pinned dependencies across repositories. Archive v0.9.x; maintained code uses GPL-3.0, with third-party licenses retained.
+- Keep user documentation organized by M1 / A1 / TC1 / DAIKIN for installation, updates, use and recovery, with the existing Pages style. Publish interfaces, protocols, configuration compatibility and examples together in the [developer documentation](https://phicomm-io.github.io/iotcloud-community-protocols/en/).
+
+[Documentation and downloads by device](https://phicomm-io.github.io/en/) · [M1 sensor MCU update guide](https://phicomm-io.github.io/guides/en/m1-mcu-update.html)
+
+## v0.9.27
+
+- M1 Settings → General adds independent formaldehyde and PM2.5 two-level threshold editors and stock-default restoration. Existing persistence is retained; editing either pollutant preserves unsaved input for the other and handles shared revision conflicts. Defaults are 100/300 for formaldehyde and 75/150 for PM2.5 in controller raw units.
+- M1 overview and scheduled alarms support four preset tones with preview. Availability checks MCU version ≥0.9.3, extension capabilities and PWM support; older controllers retain the original beep. One-time and weekly triggers, timeout and manual stop remain supported.
+- M1 adds one custom RTTTL song: paste or import text, upload to the controller, read it back, play or stop, and select it for alarms. Limits are 1024 ASCII bytes, 256 notes and 180 seconds. Dual-slot MCU storage retains music across reboot and normal application OTA. A separate MCU v0.9.3 update and capability detection are required. Music remains quiet in some frequency ranges; no volume amplification is added.
+- Companion MCU v0.9.3 is a separate development preview with nonblocking RTTTL playback, four short tones and a clock colon blinking once per second. Wi-Fi OTA does not include the controller image; controller network OTA replaces the application and preserves stock Boot.
+- DAIKIN adds CO₂ module diagnostics and confirmed manual calibration against a known 400–1500 ppm environment stable for at least two minutes. Legacy CM1106 reserved status bytes are retained without false warmup flags. Timeouts remain unknown without retries; Check subsequent readings against the reference.
+- DAIKIN restores this unit’s stock climate model: subtract 4.9 °C, correct the humidity mixing ratio with q × 0.8915 + 0.2632, then convert using corrected temperature and bound to 0–100% RH. WebUI supports a custom temperature subtraction (default 4.9 °C), humidity adjustment (default 0 %RH), default restoration and persistent saving with readback confirmation.
+- Wi-Fi OTA does not update the M1 sensor controller.
+
+## v0.9.26
+
+- A1 adds the stock weighted filter-consumption model, estimated cumulative airflow, and switching between elapsed-time and weighted models. Existing configurations retain their model and accumulated runtime. Both counters continue running; model switching does not reset them, while filter reset clears both. Airflow is estimated from the speed mapping, not measured.
+- M1 adds one-time and weekly wake alarms, web preview and stop controls, persistent stock formaldehyde/PM2.5 two-level threshold writes, negative temperatures, sensor health, MCU version queries and buzzer controls.
+- With a capable MCU and detected CO₂ module, M1 can keep the stock display, replace it, or alternate at a configurable interval. Select the formaldehyde/PM number position and CO₂ thresholds. Requires open MCU v0.9.2; four-digit concentrations use a decimal in thousands, hiding the replaced pollutant label and unit.
+- Add an authenticated M1 MCU network-upgrade bridge and companion tool. MCU v0.9.2 restores stock sensor/display cadence and PM reception/warmup branches, and adds threshold colors/alarms, 0x70 debug extensions and CO₂ rendering. The MCU remains a separate developer preview release.
+- DAIKIN Settings → General → Indicator rules supports up to two thresholds for each of CO₂, TVOC and PM, with steady on, always off, fast blink and slow blink. Choose PM2.5 or PM10 as the PM lamp's data source. Formaldehyde rules appear when its module is detected. Rules survive restart; unmatched or stale readings turn the light off.
+- The DAIKIN Wi-Fi lamp indicates system state: three long and three short pulses when unconfigured, fast blink when Wi-Fi is disconnected, slow blink while configured MQTT is not ready, and steady on when ready. It operates independently of the air quality indicator switch.
+- DAIKIN recovery hotspots use `BRY88AX151K-AP-<last six MAC digits in uppercase>`, with IP and gateway `192.168.0.1`. Startup, button recovery and reopening after network failure share this configuration. Saved Wi-Fi and MQTT settings remain intact.
+- New DAIKIN release assets use the `daikin_BRY88AX151K` prefix; normal upgrades use `daikin_BRY88AX151K.ota.bin.signed`. Historical archives retain their original filenames. Update packaging, signing, download catalogs and bilingual installation guides, distinguishing the older transition image included with the stock OTA tutorial.
+- IotCloud remembers confirmed home-screen installation to prevent repeated Safari prompts. Standalone windows restrict zoom in the app and device frames. All website demos add a home link; update the DAIKIN settings demo and describe the project as open-source firmware for discontinued IoT devices or devices whose cloud services have ended.
+
+## v0.9.24
+
+- Add universal ESP32 firmware for the DAIKIN BRY88AX151K, sharing the local WebUI, MQTT and sensor-session protocol. It detects PM2005 / PM2105 and the optional formaldehyde module; unavailable formaldehyde readings are hidden. DAIKIN has a full build only.
+- The DAIKIN overview uses a single row of sensor cards, comfort scales and a separate PM10 card. It shows PM2.5, PM10, temperature, humidity, CO₂, TVOC and connected devices. TVOC includes a 300 ppb ventilation reference, with fixed-size indicator badges that fit longer labels.
+- A1 automation offers metrics according to the provider's available data rather than its model. It accepts DAIKIN data and excludes missing or expired values from control. Existing binding and automation configurations remain compatible.
+- A1, M1 and TC1 downloads use kernel TLS, handling short reads, short writes and nonblocking waits with handshake, cancellation and overall deadlines. Failure and retry release TLS sessions and sockets. HTTPS still does not validate certificates; OTA firmware signatures remain mandatory.
+- Fix TC1 local button actions being lost when low memory prevents a JSON status query; local controls now execute directly. Separately fix restoration through the configuration API when an unconfigured MQTT host has the default port zero.
+- The website Release Log adds reviewed Chinese/English history and comparisons across releases, scoped to model, firmware variant and the actual release chain. Missing evidence, translations or inconsistent archives produce explicit errors. Legacy OTA metadata, original single-release notes, download URLs and archived firmware files stay compatible.
+- Full device pages add an upgrade comparison entry that passes the actual version and firmware variant to the website. Browsers calculate the notes; devices do not store release history or add note downloads. The website can optionally read LAN device information once, keeps manual selection after errors and never stores the password.
+
+## v0.9.23
+
+- Add optional A1 fresh-air variants using user UART TX for PWM and RX for fan feedback. Connect a compatible fan as described in the wiring guide. Standard variants retain their existing purpose and the original fan driver mapping is unchanged. All A1 PWM runs at 25 kHz.
+- Control the fresh-air fan independently with manual or automatic speed, configurable PWM polarity and output mapping limits. Feedback is displayed in RPM with configurable pulses per revolution, defaulting to 2.
+- Choose independent speed, a fresh-air limit proportional to the original fan, or a minimum original-fan speed driven by fresh-air demand. Master power-off stops both fans and existing coupling settings are preserved.
+- Combine both automatic settings on one page with PM2.5, formaldehyde and CO₂ checkboxes. Improve speed transitions and constrained automatic control. Fresh-air controls support the web interface, MQTT and Home Assistant entities.
+- Reduce temporary policy allocation and web resource size. Keep the 16 KiB memory protection threshold; busy responses remain possible under load.
+- Fresh-air fan off levels are not guaranteed during cold power-on or bootloader execution.
+- Full fresh-air firmware has very little space remaining; a variant without embedded web resources is also available. Versions in the 0.9.x series are beta releases. Back up important settings before upgrading.
+
+## v0.9.21
+
+- Fix M1 restarting repeatedly during first migration from factory firmware by providing enough startup stack for factory configuration initialization.
+- M1 factory migration must start with 0.9.21 or newer. Use the full M1 native OTA image for the first upload, rather than a full Flash image or a community signature wrapper. Devices already running community firmware continue to use signed OTA packages.
+- First migration may require joining the M1-AP hotspot and configuring Wi-Fi again. Verify the community version and device health as described in the migration guide.
+- Versions in the 0.9.x series are beta releases. Back up important settings before upgrading.
+
+## v0.9.20
+
+- Fix A1 effects remaining lit after purifier power-off when custom brightness is used with fan-speed brightness tracking disabled. Keep automatic-mode zero-speed waiting distinct from power-off.
+- Add colorful breathing on A1: the whole ring gradually changes color while breathing, with custom brightness and animation speed. Single-color breathing remains available.
+- Fix TC1 Home Assistant states reverting to on after outlets are switched off over MQTT or IotCloud. Refresh all six outlets and the master switch after controls are saved, and republish discovery when device or outlet names change.
+- Fix four-digit pressure readings overflowing or wrapping on M1 cards in IotCloud. The public MQTT service now grants Home Assistant startup-notification publishing to existing accounts as well, allowing integration reloads to trigger device rediscovery.
+- Versions in the 0.9.x series are beta releases. Back up important settings before upgrading.
+
+## v0.9.19
+
+- Configure M1 sensor sources on A1 with an M1 MAC address and an optional LAN IP. M1 no longer needs pairing or an A1 allowlist; its page shows current sessions.
+- Keep temporary session-token authorization over MQTT, then read sensors over the LAN. Remove sensor-link joint topics and the MQTT sensor-data fallback to reduce subscriptions, traffic and memory use. A1 group control remains available.
+- A1 stops forwarding each M1's complete readings. Its own state includes only the aggregate values used for automatic control, and the page follows the same scope. Old proxy Home Assistant entities are removed on upgrade; use M1 directly for its full readings and entities.
+- Add BMP388/BMP390 pressure readings to M1 MQTT reporting and Home Assistant discovery. Pressure uses hPa and becomes independently unavailable when the sensor disconnects or its readings expire.
+- Upgrade both A1 and M1 to this version, preferably M1 first. MQTT is required to establish a new session or authorize again after M1 restarts. Existing valid sessions can keep reading over the LAN during a temporary broker outage; failed LAN reads follow the configured offline linkage behavior.
+- Versions in the 0.9.x series are beta releases. Back up important settings before upgrading.
+
+## v0.9.18
+
+- Fix intermittent A1 power-button failures after the device has been running: short presses show ring feedback and double-clicks switch automatic/manual mode again.
+- Share A1 control handling across physical buttons, HTTP, MQTT and automation, reducing allocations and blocking in input handling while retaining child lock, custom button mappings, fan speed and ring behavior.
+- Add optional direct Bemfa connectivity on TC1 and A1. The existing MQTT connection and Bemfa can be enabled independently or used together; existing connections and settings are preserved. M1 retains its existing connectivity.
+- Further reduce status-query memory and embedded-page size. Build validation now checks A1 packages against the actual OTA staging capacity.
+- Version 0.9.x is beta. Back up important settings before upgrading.
+
+## v0.9.17
+
+- Fix TC1 failing to connect to IotCloud, Home Assistant or a custom MQTT broker after initial setup or a factory reset despite a saved broker configuration.
+- Applies to full and no-frontend-resources firmware. Preserve existing Wi-Fi, MQTT, schedules and outlet settings.
+
+## v0.9.16
+
+- Reduce A1, M1 and TC1 WebUI traffic: load complete status on first entry, poll live readings during normal use, and refresh network and diagnostics on demand or less frequently.
+- Share the HTTP server, bounded connection management, request parsing and error handling across all three models.
+- HTTP and MQTT reuse the authoritative device C structures, snapshot interface and JSON encoder. Copy state under short locks; release locks before encoding or sending.
+- Unify MQTT connection, reconnect, command queues and sending. Prioritize command acknowledgements, bound memory under overload, and recover after load decreases while preserving protocol and retained-message compatibility.
+- Fix TC1 abnormal-connection cleanup, OTA activation ordering and status synchronization. Reduce power/energy numeric conversion memory and handle allocation failures without unbounded growth.
+- Retain command deduplication, conflict detection and acknowledgement targets while reducing receipt-cache memory. Preserve M1 rename acknowledgements before reconnecting.
+- M1 supports optional BMP388/BMP390 sensors with automatic address/model detection and rediscovery after reconnection. Show hPa and the detected model in the existing overview and device summary; hide unavailable or expired readings.
+- Enforce the actual four-device binding limit and improve narrow mobile layouts.
+- Three devices completed at least four hours of read-only mixed HTTP/MQTT stress and recovery checks without observed unexpected whole-device restarts, deadlocks or sustained memory growth. Overload may return busy or time out; service recovers after load decreases. These results cover the tested devices and workloads, not every possible condition.
+- Version 0.9.x is beta: later versions may change or remove features and interfaces. Keep backups of important settings.
+
+## v0.9.15
+
+- Fix TC1 freezes or reboots when opening the device page or reading live power and energy usage.
+- Also improve reading and communication stability on A1 and M1, preserving existing Wi-Fi, MQTT, schedules, buttons and device settings.
+
+## v0.9.14
+
+- Reduce memory used by device linkage and MQTT communication. A1 application static RAM usage is reduced by about 10.8 KiB, and TC1 by about 1.0 KiB.
+- A1 and M1 support up to four linked devices. After upgrading, existing configurations with more than four linked devices use only the first four.
+- Improve web request queuing and MQTT command replies to reduce resource use during simultaneous operations. A busy device or one with insufficient memory can return `busy`, prompting you to retry later.
+- Add memory headroom and command reply queue diagnostics to help investigate busy devices. Preserve existing Wi-Fi, MQTT, schedule, button and automatic-control settings.
+- Compress the built-in A1, M1 and TC1 pages to reduce their firmware footprint while retaining existing features, Chinese and English languages, and controls.
+- Offer full and slim firmware. Full firmware includes the complete device page, accessible at the device IP. Slim firmware, identified by `no-frontend-resources` in the filename, retains offline provisioning, initial MQTT setup and web password configuration; use the local device management page or IotCloud for everyday controls and complete settings. Online upgrades retain the current firmware variant.
+- Both full and slim firmware support LAN management: enter the device LAN IP and web management password in the local device management page to control it directly, without an account, backend or MQTT service. Allow local network access in your browser.
+- IotCloud lets you configure a device LAN address and prefers a direct LAN connection. It continues using MQTT when the direct connection is unavailable, and also offers an always-use-MQTT option.
+
+## v0.9.13
+
+- A1 breathing and rainbow marquee effects offer speed levels 1–10. Level 5 keeps the previous speed; the page preview follows the selected level and saved settings survive reboot.
+- Scheduled tasks support shutdown countdowns from 1 minute to 24 hours, show remaining time and allow cancellation, deletion and restart in manual or automatic mode.
+- Countdowns continue with the page closed and do not depend on network time. Editing or enabling a countdown restarts its full duration; reboot cancels active countdowns.
+- The shared local/management A1 page exposes these controls. Chinese and English guides are updated, retaining existing CO₂ linkage and other settings.
+
+## v0.9.12
+
+- A1 automatic fan control accepts linked M1 CO₂ alone or combined with PM2.5 and formaldehyde in fixed, linear or PID mode. Combined control uses the highest demand; hysteresis starts on any selected metric and idles after all targets are met.
+- CO₂ freshness is independent. Unsupported M1 units do not contribute to its mean; missing selected CO₂ uses the configured offline speed. Expired UART readings do not block fresh CO₂.
+- A1 publishes standard HA CO₂ discovery in ppm for selection in HomeKit Bridge. Existing explicit export lists must include the new CO₂ entity.
+- SCD40 exports CO₂ only. Its auxiliary temperature/humidity are not displayed or forwarded to HA; temperature/humidity continue using the original M1 sensors. Upgrades remove auxiliary SCD40 discovery entries from earlier firmware.
+- The shared local/IotCloud A1 page supports CO₂ means, combined metrics and ppm thresholds. Existing Wi-Fi, MQTT, bindings, schedules, effects, filter runtime and other settings are preserved.
+- Includes existing main-branch A1/M1 provisioning-memory and web-response repairs, favicons, cache revalidation and bounded nonblocking HTTP writes, retaining the dad0514 first-flash initialization fix.
+
+## v0.9.11
+
+- M1 supports an optional external SCD40 CO₂ sensor over I²C. Connect SDA to GPIO8 and SCL to GPIO7, with signal pull-ups to 3.3 V; see the M1 guide for wiring.
+- The local page automatically shows detected CO₂ in the existing metric area, aligns metric titles and quality badges, and displays CO₂ comfort ranges. An open page keeps expired readings in gray; reopening hides an expired CO₂ card.
+- IotCloud device summaries show fresh CO₂ readings. Home Assistant discovers a CO₂ sensor in ppm, marks expired readings unavailable, and recovers when fresh data arrives.
+- Retains the A1 first-flash configuration initialization fix for migration from other firmware (dad0514), plus existing automatic control, power-button behavior, and configuration migration.
+- Preserves Wi-Fi, MQTT, bindings, and schedules. M1 devices without an SCD40 keep the original four metrics.
+
+## v0.9.10
+
+- Power-key presses while running no longer overlay green feedback on the mode/airflow display; green feedback is reserved for turning on from off.
+
+- The default A1 power key starts the purifier when off and shows mode and actual airflow when on. Hold for 1–4 seconds, then release to power off. Double-click still toggles auto/manual mode while keeping the power state.
+- Status feedback first confirms auto with two cyan pulses or manual with one warm amber pulse, then shows actual airflow with a speed bar in the same color. Auto idle shows zero airflow. The normal effect resumes afterward; child lock and night brightness limits apply.
+- Migrate previous default power-key mappings while preserving custom gestures and other settings. Local and management pages can assign “Power on / show current mode and airflow”.
+- Fix repeated automatic-control saves on the same page by updating the acknowledged configuration revision. Update Chinese and English guides and Wiki pages.
+
+## v0.9.9
+
+- A1 adds an independent Chinese “Operating mode” selector in Home Assistant. Automatic/manual selection preserves power and continues to synchronize fan presets and HomeKit Bridge.
+- The management platform automatic-control card has an explicit settings button and clickable heading. Loading appears immediately, failed reads can be retried, and settings remain accessible while the purifier is off.
+- Clarify the mode controls and refreshing HomeKit Bridge capabilities. Preserve Wi-Fi, MQTT, bindings, speed, automatic rules, filter, button and schedule settings.
+
+## v0.9.8
+
+- A1 automatic and manual modes are independent of power. Configure automatic speed limits, sensor-offline speed and independent night ranges. Air quality never turns on a purifier switched off by the user.
+- Optional start/idle hysteresis runs at the start threshold and idles at the target, retaining state between them. PM2.5, formaldehyde and combined metrics support condition duration and minimum run/idle time. Fixed, linear or PID control adjusts speed while running.
+- Local pages and the management platform support mode switching, automatic caps, targets and start thresholds. Platform device lists show automatic/manual mode and running, idle or off state.
+- Double-clicking the power key switches modes by default. Cyan double pulses confirm automatic mode; one warm amber pulse confirms manual mode. Home Assistant modes synchronize with HomeKit Bridge while preserving power and remembered manual speed.
+- Preserve Wi-Fi, MQTT, bindings, filter, button and schedule settings. Hysteresis defaults off and can be enabled after upgrading.
+
+## v0.9.7
+
+- A1 estimates filter life from fan running time. Adjust the rated lifetime and reset usage after replacing the filter; device pages, MQTT and Home Assistant show the same data.
+- Configure A1 power-key, Wi-Fi-key and two-key combination gestures for effects, fan, light ring, child lock, filter reset and restart. Combination gestures suppress single-key actions and unintended network recovery.
+- Improve A1 Chinese entity names, purifier icon and model in Home Assistant. Bound controls and physical filter entities share one device; filter commands still address the individual A1.
+- Unify all three products on MiCO 3.6.4, preserve unassigned TC1 keys during legacy migration, and restore general settings navigation with improved touch interaction.
+- Preserve Wi-Fi, MQTT, bindings, schedules and button settings while migrating filter data and the additional combination-key map.
+
+## v0.9.6
+
+- Devices can check versions, read release notes and download signed OTA directly from GitHub Pages HTTPS. The WebUI also retains both domestic and international HTTP mirror buttons.
+- Downloads can be cancelled, and DNS, connection and I/O waits are bounded. Normal services resume after cancellation or failure. Final image commit cannot be cancelled; retries restart the download.
+- OTA releases A1/M1 linkage workers and dynamic resources while MQTT/HTTP keep update status and cancellation available. Dictionary logs save 3584 bytes of RAM; TC1 HTTP stack use is reduced by about 12 KiB.
+- Fix TC1 signed OTA boot-slot validation while retaining firmware signatures, model checks and Flash readback validation. HTTPS skips certificate validation; firmware signatures remain mandatory.
+- Includes main-branch changes since v0.9.5: A1 panel, speed-ring and touch feedback fixes; A1/M1 stability and critical-worker watchdogs; independently pinned frontend releases, consent-based IotCloud connection and bilingual guides.
+- Reduce concurrent access during updates; high concurrency may interrupt downloads.
+
+## v0.9.5
+
+- Unified the three device WebUIs and Chinese / English interactions, improving status, averages, schedules and button mappings.
+- Updated TMCP, bindings and A1 / M1 automation; the platform reuses device UIs and supports Legacy device names and meter readings.
+- Improved MQTT parsing, acknowledgements and connection indicators; expanded host and browser regression coverage.
+- Added build-configured China / international OTA sources, asynchronous checks and signed downloads.
+- Added Cloudflare R2 / Worker publication and a China HTTP cache while retaining manual file and URL updates.
+- Wiki release notes are frozen before tagging; publishing verifies the snapshot, checksums and mirror downloads.
+- Added the project site, interactive device / platform demos, current downloads and historical archives.
+
+## v0.9.4
+
+Signed OTA for all three products, based on main commit `d50e937`. The implementation is unchanged from v0.9.3; the version was incremented and CI rebuilt / signed the artifacts.
+
+- `.ota.bin.signed`: MQTT / URL and default web upload, with mandatory P-256 / SHA-256 verification.
+- `.ota.bin.raw`: first transition from older firmware; the new WebUI accepts it after selecting **Allow unsigned firmware**, without a second dialog.
+- `.all.bin`: native full Flash image.
+
+Activation requires valid signatures, Flash readback digests and compatibility checks. Production private keys stay outside the repository and are used through a GitHub environment restricted to `v*` tags.
+
+Reinstallation and downgrade are allowed; URL downloads require direct HTTP 200 with Content-Length.
+
+## v0.9.3
+
+First signed OTA release for TC1, M1 and A1. `.ota.bin.signed` is the P-256 / SHA-256 package for new-firmware default web upload and MQTT / URL installation. `.ota.bin.raw` is native OTA: use a trusted local web upload for the first transition from older firmware, or select **Allow unsigned firmware** in the new UI. `.all.bin` is the native full image; a bootloader must not receive the signed wrapper.
+
+CI private keys remain outside the repository and are used only in the tag-restricted signing environment; the repository contains the public key. Signature checking happens before erasing. Flash readback SHA-256 and compatibility checks must pass before activation.
+
+Reinstallation and downgrade are allowed; URL downloads require direct HTTP 200 with Content-Length.
+
+Implementation: [PR #26](https://github.com/phicomm-io/iotcloud-community-firmware/pull/26).
+
+## v0.9.2
+
+### M1 web and MQTT improvements
+
+### Changes
+
+- The home page displays live air readings and screen brightness; secondary menus manage Wi-Fi, MQTT, device, binding, update and diagnostics. Unsaved inputs survive navigation.
+- Corrected Wi-Fi / error icon channel mapping and low output when off. Normally Wi-Fi stays on and error stays off; both blink for Wi-Fi failure. For configured MQTT failure, Wi-Fi stays on while error emits two long / two short pulses. Unconfigured MQTT is not a fault.
+- Fixed false MQTT idle disconnects and TCP-fragment timing across short yields; added error counts and last-error diagnostics.
+
+### Known scope
+
+Physical long-press reset, factory reset and network reset were not implemented in this release. The original M1 screen's formaldehyde / PM2.5 color thresholds and manual color controls had no verified protocol and were unsupported.
+
+### Download
+
+For this historical M1 release, select `phicomm_m1.ota.bin` for web updates, not `.all.bin`, and verify SHA256SUMS. Wi-Fi, MQTT and brightness settings are retained.
+
+## v0.9.1
+
+### Changes
+
+- Archived the TC1 SDK and unified firmware build entry points: [PR #1](https://github.com/FUjr/phicomm-community-firmware/pull/1), by @FUjr.
+- Added account-scoped MQTT and Git tag firmware versions: [PR #2](https://github.com/FUjr/phicomm-community-firmware/pull/2), by @FUjr.
+
+@FUjr made their first contribution in PR #1. [Full changelog](https://github.com/FUjr/phicomm-community-firmware/compare/0.0.0...v0.9.1).
+
+## v0.9.0
+
+[Full changelog](https://github.com/FUjr/phicomm-community-firmware/commits/v0.9.0).

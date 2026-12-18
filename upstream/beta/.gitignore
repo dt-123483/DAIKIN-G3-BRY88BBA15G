@@ -1,0 +1,53 @@
+# Build outputs and downloaded dependencies
+/build/
+/release/
+/MiCoder/
+/mico-os/
+/Python-*/
+/python2.tgz
+/arm-gcc*/
+/mico-cube*/
+/A1/generated/
+/M1/generated/
+/TC1/http_server/web_data.c
+__pycache__/
+*.py[cod]
+*.o
+*.d
+*.elf
+*.map
+*.log
+*.tmp
+*.rar
+
+# Personal IDE, debugger and local device configuration
+.vscode/
+.vs/
+.idea/
+.project
+.cproject
+.settings/
+.gdbinit
+.openocd_cfg
+.DS_Store
+*~
+.env
+.env.*
+!.env.example
+*.local.json
+/node_modules/
+
+# Build-time Git version snapshot
+/common/generated/
+
+# Retain local runtime and browser artifacts left by the platform extraction.
+/platform/
+
+/TC1/generated/
+
+/private/
+/BRY88BBA15G/build*/
+/BRY88BBA15G/__pycache__/
+
+# Native Bluetooth provisioning app generated on macOS
+*.app/

@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "0.9.0",
+      "previous": null,
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.1",
+      "previous": "0.9.0",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.2",
+      "previous": "0.9.1",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.3",
+      "previous": "0.9.2",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.4",
+      "previous": "0.9.3",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.5",
+      "previous": "0.9.4",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.6",
+      "previous": "0.9.5",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.7",
+      "previous": "0.9.6",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.8",
+      "previous": "0.9.7",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.9",
+      "previous": "0.9.8",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.10",
+      "previous": "0.9.9",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.11",
+      "previous": "0.9.10",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.12",
+      "previous": "0.9.11",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.13",
+      "previous": "0.9.12",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.14",
+      "previous": "0.9.13",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.15",
+      "previous": "0.9.14",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.16",
+      "previous": "0.9.15",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.17",
+      "previous": "0.9.16",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.18",
+      "previous": "0.9.17",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.19",
+      "previous": "0.9.18",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.20",
+      "previous": "0.9.19",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.21",
+      "previous": "0.9.20",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.23",
+      "previous": "0.9.21",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.24",
+      "previous": "0.9.23",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.26",
+      "previous": "0.9.24",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "0.9.27",
+      "previous": "0.9.26",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "1.0.0-rc",
+      "previous": "0.9.27",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.1",
+      "previous": "1.0.0-rc",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.2",
+      "previous": "1.0.0-rc.1",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.3",
+      "previous": "1.0.0-rc.2",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.4",
+      "previous": "1.0.0-rc.3",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.5",
+      "previous": "1.0.0-rc.4",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.6",
+      "previous": "1.0.0-rc.5",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0",
+      "previous": "0.9.27",
+      "branch": "main",
+      "channel": "stable"
+    },
+    {
+      "version": "1.0.0-rc.7",
+      "previous": "1.0.0-rc.6",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.0.0-rc.9",
+      "previous": "1.0.0-rc.7",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.0-beta.1",
+      "previous": "1.0.0",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.0-beta.2",
+      "previous": "1.1.0-beta.1",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.0-beta.3",
+      "previous": "1.1.0-beta.2",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.1-beta.1",
+      "previous": "1.1.0-beta.3",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.1-beta.2",
+      "previous": "1.1.1-beta.1",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.1-beta.3",
+      "previous": "1.1.1-beta.2",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.1-beta.4",
+      "previous": "1.1.1-beta.3",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.1-beta.5",
+      "previous": "1.1.1-beta.4",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.2-beta.1",
+      "previous": "1.1.1-beta.5",
+      "branch": "main",
+      "channel": "candidate"
+    },
+    {
+      "version": "1.1.2-beta.2",
+      "previous": "1.1.2-beta.1",
+      "branch": "main",
+      "channel": "candidate"
+    }
+  ]
+}

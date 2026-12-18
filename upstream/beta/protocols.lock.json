@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "phicomm-io/iotcloud-community-protocols",
+  "commit": "bb3aa2963a30bde24d466ecf261995d3bd7da88a",
+  "registry_sha256": "5115c47998fd1a9979bd7a2be30f60091428df5fbc8edbf1db8ae3ed7ece4566",
+  "contracts": [
+    "device-http-v1",
+    "tmcp-v2",
+    "sensor-co2-v1",
+    "m1-co2-source-v1",
+    "m1-uart-v2",
+    "m1-display-v1",
+    "m1-buttons-v1",
+    "configuration-v1",
+    "daikin-hub-v1",
+    "m1-sensor-alarm-v1",
+    "m1-uart-v3",
+    "m1-display-v2",
+    "sensor-values-v1",
+    "m1-reset-v1",
+    "m1-uart-v4",
+    "m1-display-v3",
+    "m1-co2-source-v2",
+    "sensor-values-v2",
+    "m1-display-v4",
+    "daikin-g3-media-v1",
+    "sensor-values-v3"
+  ]
+}

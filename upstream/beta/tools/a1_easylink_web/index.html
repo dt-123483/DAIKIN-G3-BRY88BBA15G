@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="a1-token" content="{{TOKEN}}">
+  <title>A1 原厂配网</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">斐讯 A1 · 原厂固件</p>
+    <h1>让 A1 连接 Wi-Fi</h1>
+    <p>此页使用普通 UDP 发包，尚未验证配网成功。有条件建议使用官方 App；免 App 成功方案目前仅限 Linux mac80211 帧注入，见 <a href="https://phicomm-io.github.io/guides/a1-no-disassembly.html">A1 配网教程</a>。</p>
+    <ol class="steps">
+      <li>电脑使用 Wi-Fi 连接，不能用网线代替。</li>
+      <li>开始发送后，单独按住 A1 面板的 Wi-Fi 图标键 1–2 秒后松开；接收窗口约 60 秒。</li>
+      <li>发送结束后，在路由器客户端列表确认 A1 获得 IP。</li>
+    </ol>
+    <form id="provision" autocomplete="off">
+      <fieldset id="inputs">
+        <label for="ssid">Wi-Fi 名称</label>
+        <input id="ssid" name="ssid" required placeholder="电脑当前连接的 Wi-Fi" maxlength="32" autocapitalize="off" spellcheck="false">
+        <label for="password">Wi-Fi 密码</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+        <label class="check"><input id="open-network" type="checkbox">这是无密码的开放网络</label>
+        <label for="interface-ip">电脑无线网卡 IPv4 地址</label>
+        <input id="interface-ip" name="interface_ip" required inputmode="decimal" placeholder="例如 192.168.1.23" spellcheck="false">
+        <p class="help">Windows 用 ipconfig 查看 WLAN 的 IPv4；请勿填写路由器、VPN 或有线网卡地址。</p>
+        <details>
+          <summary>发送选项</summary>
+          <label for="duration">持续时间（秒）</label>
+          <input id="duration" type="number" value="50" min="1" max="60" step="1" required>
+          <label for="interval">包间隔（毫秒）</label>
+          <input id="interval" type="number" value="10" min="1" max="200" step="1" required>
+        </details>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="start" disabled>开始发送</button>
+        <button type="button" id="stop" class="secondary" disabled>停止</button>
+      </div>
+    </form>
+    <section class="status" aria-labelledby="status-title">
+      <h2 id="status-title">发送状态</h2>
+      <p id="message" role="status" aria-live="polite">正在连接本机发送服务…</p>
+      <progress id="progress" value="0" max="50" aria-label="发送进度"></progress>
+      <p id="counts" class="help"></p>
+    </section>
+    <p class="footnote">Wi-Fi 信息仅在本机处理，不上传云端。关闭页面不会停止发送，请点击“停止”或退出终端。</p>
+    <details class="footnote"><summary>如何让 A1 进入配网模式？</summary>
+      <p>单独按住面板的 Wi-Fi 图标键 1–2 秒后松开，接收窗口约 60 秒，无需连接设备热点。已经保存过 Wi-Fi 也能重新配网。本工具按原厂固件逆向实现，A1 理论上可用。</p>
+    </details>
+    <noscript>需要启用 JavaScript 才能使用本机配网页面。</noscript>
+  </main>
+</body>
+</html>

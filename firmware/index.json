@@ -1,0 +1,1682 @@
+{
+  "v1.1.2-beta.2": {
+    "published": "2026-12-17T07:57:22Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.2-beta.2",
+    "esp": "3478fb2ff7dc2e12fc9cfb6b7e275e4fdbd0aff3",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "da9a4b0f0c42c2df8ff1a8dfa1fded697d152d16da118c0e1dceeaa30d83e394",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1584512,
+        "sha256": "c813336f72a564f65ab82bbcd304edf87dd431c02d838306749a1beb0ace0234",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.json",
+        "size": 374,
+        "sha256": "0a926eca7041a603e80a3fbe4818894e1f4fa3cf563f7315f396a0a5945b85b0",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G-mi-home.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.msgpack",
+        "size": 337,
+        "sha256": "8f5a3c961ab47c8e88a8379cdee92f7cbfdea2c28de383ce91050648e0b5a2b2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G-mi-home.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1518976,
+        "sha256": "45d4fe8e6bb676c575043f6b29e8128efeec39c9c3cd090eb65ae296d738f0fd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1519168,
+        "sha256": "736a91da611952fe912706673f3b0dc1450f630e8a8eafae28b6aaa11c57db61",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1360304,
+        "sha256": "d79b9b3a61f038ced3047cb75f2ac045de8260cc66bb3a32ef9d201828ab59a7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "0661c5ab1667d03aa93dd5ce81ad7d824de702416ad6a6c7e11d62c156b471fe",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "f36a6ebf8367ed4f27fe1af427a497f09c9984d06a3b0b84b67c2b11ba85b866",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1294768,
+        "sha256": "a9e38bfdf52bc7d212de2395b1e31b1a38a2ab9f166617171c62ed80cdde9d64",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1294960,
+        "sha256": "faf951eeb13bbfd2f87c0bd49cd9c48ddba0b8e24f649a9f9d6895767f01a5d5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "18ca09a8c3716830ac437fe300773e831e09c5914ac7a69fc44f3c030f8b3d84",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "9e525473fbb94df69a21ccf29af96ae24d69d1e89bf060320260f50480dbcc2d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.2/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.2-beta.1": {
+    "published": "2026-12-15T18:14:13Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.2-beta.1",
+    "esp": "84052706266330f3164091202ec03fc3bce15c4a",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "2653a124515074aed1cadc6f72c0e7d125af4e1ee631bc9e15b6a2e445d91411",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1584016,
+        "sha256": "35a601a017fb0c28d9dfd00a8853394006b160614f0e759bf4f882dc4cde6bca",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.json",
+        "size": 374,
+        "sha256": "35a449200f092c4971c8705a8db588e63a74426e9d9c46efaafbdab14f864c13",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G-mi-home.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.msgpack",
+        "size": 337,
+        "sha256": "c02ed981df16571776e9c5b2c81ef2fbd8da3efcb20cb239d9cf4e548ed20b7e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G-mi-home.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1518480,
+        "sha256": "922f6528e3e48872cfa0f968fe75ebf9bdb67ae1397c7f434d9cb15e5f144c5a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1518672,
+        "sha256": "44df3220b1fead6cc97f1f5ed2dd9cf8eb3c09706c5683bb34d4cebd2538f21e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1360304,
+        "sha256": "b632b7a7d758ecae5f675fc925ccd44f67fe502b54a85ae369025847abede446",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "daeddbbfd2b8c7f93b5fbf6d4e5faf3420f7dff44bb6370a4bd3bf9e9ffdb69f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "b3c61146a549e3cbee6a319cfbd81446af2bc1642eb86d5beec9bd35eb72a8dc",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1294768,
+        "sha256": "08ab3ff799eef2fab522f5144740c0caffe8f11d03b6b6a2a007b3efb2c9164d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1294960,
+        "sha256": "86c6633e56898b9777ce1cf7163b9eb4bd16c75c0963d27c878a6aa593de478c",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "a460356c1eff947312255b1b7a4cee11f045ed795a41b7b498cde7a3d94edf7d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "be40bea306bb52467dcea11e15051e8713d0ed13493da0236f0d3857300021e7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.2-beta.1/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.1-beta.5": {
+    "published": "2026-12-15T04:04:13Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.1-beta.5",
+    "esp": "84c065aabce7136356db9b37b92418056c4c33b4",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "dc0737d75d389bc45ecf2bb53169aa27133e544ae4d67add9d544418b9dcd82b",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1585072,
+        "sha256": "c5009a3072a7bc767d25e4e8a4c93f783b1ae50ab22e4474d18e78b3144ceb7a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.json",
+        "size": 374,
+        "sha256": "01e0cbb1af81359e4e73db3b9f713e0f031945fdf3dc561e83e520d36398d9e2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G-mi-home.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.msgpack",
+        "size": 337,
+        "sha256": "9f9bec725850b81c2c5c5e2aaf1faa6145d10bbbcd576f2d571aee4d5a2a8664",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G-mi-home.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1519536,
+        "sha256": "845eb0311ef5c6b591dc818f1ad4aaea6f3d17d161ab3068afea8fae8884a8e0",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1519728,
+        "sha256": "d22b671fd69b8b517691562f184096ee8831358cf9c235cb797c12a0d313baf1",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361696,
+        "sha256": "a0ef29be874cfb2183d0ec477d0babb7808c8523475a9db73d2a539c2e124b4f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "3d528495adce8f0da60fe74fdb72bc53a059b9504f019f6e1abce0d54211a1cb",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "2e6fc73897bdabd6b2c22dd04a32261e7537be256efeee4c1152bfcbe213b32c",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1296160,
+        "sha256": "a8db0c1462dc99c2729d87972ddae8c131feae1dc56ebb4a6d39a7b69171e9c4",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1296352,
+        "sha256": "51187769d1efac21c55f285f1d23ce946bcb35ae1acf88eda5495a45ba0f511e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "005fb4d50b7d475e7dd76ffb3ddec869d812c3a3fe470d09976744e69beb6fbd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "37758d39f265faf9e85f28363c691e9fdb940377b84c655d584ed0aa8667a847",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.5/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.1-beta.4": {
+    "published": "2026-12-14T04:32:23Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.1-beta.4",
+    "esp": "b63e7a33cfd7d6fa62c39b65b75304f4ac6e7a14",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "92a80a0eee137fe17b828ea2ef700e6537403669f636c0228539157f87a45801",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1584864,
+        "sha256": "37882709880e5485c5820c4cca8fc26c54802a7ac3be0fe8d3d5550219001dfe",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.json",
+        "size": 374,
+        "sha256": "7762e6045e3a4ea23c55c30cbc4f5214573908d36c9c94ca9de49e09c26cc278",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G-mi-home.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.msgpack",
+        "size": 337,
+        "sha256": "16aad0b43952b5de9c0119c905b16a18628ace6b639cef522972423005af1e9a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G-mi-home.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1519328,
+        "sha256": "a48a847c3b4d02ee4d7d7e706ae7b3052242a8e1708d5fbdeb90e7fdb1ebe0fb",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1519520,
+        "sha256": "3df6b016aebed1d3609f3bcdb6e355b07f19b136ddaa058af6ae247f97a7b8ad",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361696,
+        "sha256": "604b2cf93a7b99cfbd98e854b4b04a4d178aa49d2435f782e65b633c26f50660",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "83080c172ceebb5534fb0d0dc0d6df2892fced5a43e7f4c93828053c42ae2f44",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "777b47946db3dfc42a48a74e0d227a7c8c334183b684e271054cd42f74dda15f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1296160,
+        "sha256": "20960f5342fc50b0917bcbc9e489121bcce0732c1a642068890eeec766fa53f6",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1296352,
+        "sha256": "35350438c034a0b7e4d97d131ff6e11a82c4208792d595451f96647bb2fbb14b",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "1c8e49225ec2c010e7734c1529ae645eaf0b01fed59601770b207b8104e8fad8",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "7de1437d9a7d03bfe896ebaa760b601c3ed6809a6b9a0644374ba601ff543a61",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.4/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.1-beta.3": {
+    "published": "2026-12-13T06:34:53Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.1-beta.3",
+    "esp": "2cb80e6f27338a02646c72d48267c718be03e6d3",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "cdca14c9a5ba6db9d0f4dbe8e085b585be3df259fcf276ed51667e64e8423ff6",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1582896,
+        "sha256": "3fa165bcd6e29335050ec6d7116dedff2035a88a8ebae96713bac9936a0d4156",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.json",
+        "size": 374,
+        "sha256": "df1735fbeea9fbb554ad325a0f4d3460ad951466b9742e74f643c4f7fda77d0d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G-mi-home.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.latest.msgpack",
+        "size": 337,
+        "sha256": "548aeff61eae25cc09cc80ee6a07a03d462bcf3b45b5648fc51d5854d54f7177",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G-mi-home.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1517360,
+        "sha256": "bce12f0789de63ce6a1c44d76ed89412f15cd44de57889639e7063bca30a7c3f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1517552,
+        "sha256": "99e57087c97bf3417bf1a84b9fb659ef8a7fa2d865ab77f6ec0c4eb152e92500",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361696,
+        "sha256": "91a755f9fafe4a3295a0070aa2251d44afa63158dda42f2cce573f9b90c4870f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "341ae96e28560d9c8949c4d3c94c2e66fb4ca0e32fd9e3df892d6cc85897019d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "1a5c24303c22f518bd1d3206f70d9d324f73530c13b391e034efd6d839470efd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1296160,
+        "sha256": "7b270328cdc2a73edb43745d6a4f27e80ffbe8c397f6c0832ece07c8cec22d0f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1296352,
+        "sha256": "26ba706b05a1820c1248eb4a6e160c7b5ca32134e7a42b46031f9d543c0baf82",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "e0ff760cf9cf99ddab45df4e321bfbb61f1c68f6c6f0ea805ac1ae2beb7f0c34",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "36a4ab91416c8b58e52441795fc391619a688a075b8ed8f470767ce2fee08471",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.3/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.1-beta.2": {
+    "published": "2026-12-12T19:24:49Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.1-beta.2",
+    "esp": "65f0c9a69fccb67204700c238650fcea9aafa419",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "e759685b616a7f50a58b193ca79029c25ff10e01fb5d5bba87dff7f2f2506510",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1582560,
+        "sha256": "0fe1beac7eafa8d055e3fbe553a0eb991729b405867cd2dfd35a1221f94c0bba",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1517024,
+        "sha256": "629f1bc84be9b69f04e034178e61f4cb0b20552611556ed8348dde4d5d065980",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1517216,
+        "sha256": "8892de30491eebc6ed3a3c2be3b63e94eeec501dee172905785c466e13725946",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361536,
+        "sha256": "317c6ba4521b33a7b1b0282cb28feec7c940576c50cfcec83419973337ef30d2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "1ebb527ea22d85ac2c52ab55851c9fa7402d5fc20e42b328a5f5e2120b2decf5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "5bd4364b9f408cb8f55cd082bba1ff0aafb8575f30c55d1fe4c1f3b26c155687",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1296000,
+        "sha256": "f9283f84c551d913ddc9257e7ce10dec88842cf26f73dca10bd1a65c2012613d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1296192,
+        "sha256": "ff244256d69f1725bf0aca90dadb9ad517b3c6217bf8d18ef2b8ac65f210fe55",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "9ed896eaca86a4e0f6e86a8576454122eeea067069818072f25410a50a608508",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "cb7a3627de3a53f6d43968334e2803b19f95554b9a02c44ad9ace505881cdb2d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.2/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.1-beta.1": {
+    "published": "2026-12-12T05:45:35Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.1-beta.1",
+    "esp": "62f579169b23a6356159654221ca912c79db05b9",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "b50e929cbd65688ce5b203d091c3525bf9eb107cee7175107f8779b232022e64",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1582496,
+        "sha256": "f24b58b837d15b9041edb95deea3a0f9e58b1b507723d082e938383bde9282c6",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1516960,
+        "sha256": "702563df4778826f8901c9835edea7533525c1c16bf1bac9f5e2dc27a232ad5e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1517152,
+        "sha256": "8b6d8175beb13ac4bd317063f29991cd1e0fd79ab1443d4188247ee23c6511e1",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361504,
+        "sha256": "a3a7d53e5f1bded337bad98dd5fe914219a56b76e649562f632514b54d5e75fd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "53e0cdff226c4cec7713a4cd1898eb61fc4aa2959bb2a646d73e4f3a9520ade7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "e26eceac2875e3d2600e86ea48c82e86f1211ea460097784287263ca94777460",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1295968,
+        "sha256": "96ef22ff6f350261c89d718e94ac20cc87b06cc0c1a9406eb3b04efa093d78bb",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1296160,
+        "sha256": "6399e5e383dc0fb526e157bf21248e767f12d1909637794f4236490be2f5884e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "2871950b5e7d985958d93f07ad055b4d197cd35dd8afd10361d03f01d73a8386",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "675697f08fc45d7565fe812175b41e189e8e751bb17bbb2a8a840b790bd40ae6",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.1-beta.1/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.0-beta.3": {
+    "published": "2026-12-11T12:18:25Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.0-beta.3",
+    "esp": "91d9be5c962075d586311d4672cebdd108afccc6",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "386204ed20d935e26e947a745c8b1b53d2a97f7f4fb7435160b87d8e4266d8db",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1580064,
+        "sha256": "bae37c39ffea6fc1df4fa3652e89d5291a0695053231568f4209d83c7c9d42e0",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1514528,
+        "sha256": "67809295cb95e365394411e02a7c6ccc7e2e064440f780029414ea418d0a27b7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1514720,
+        "sha256": "75e114537b82c68777f4c0ff2f08a9b114b372c87b24675f7f17f5b795585f16",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1360896,
+        "sha256": "9ef0ca6769f351455b00878821b429eea72089e11ece89552ba9568f56040ab6",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "0baadffcadd950ade3bd07207b99e92a24ff5e5c040453738c4f659ff5835185",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "f4b4589ee7a6cf8c1a027c79a4e843836e06f2bd00be6cb6b67131a6ae0439d5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1295360,
+        "sha256": "3ad389f37fdece6cce59ff3c8a8f6c55bd96a9c8ef96d8d428e7256d4ba0f528",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1295552,
+        "sha256": "243521f9228c120797af54dd547274ecf309c39e804ddaa3961950d7521c3aa0",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "edee79159bad01085f0e93746c705dc076e08ad4d27babe40e3f980d70dea20a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "e12159b7941e52409239e00a14b391aaba39c9ac83c567f2401fec509b9d3d56",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.3/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.0-beta.2": {
+    "published": "2026-12-11T08:10:01Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.0-beta.2",
+    "esp": "eeb0c09426976f2ef097123021b761fa084613cc",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "2e79e6ad5a7bab96a910ef1b1e181827f6fdfc754ca7b011f1e96afac4584f73",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home-v1.1.0-beta.2.zip",
+        "size": 2141566,
+        "sha256": "a877e2ef3df156066e4254071929f5b27c2e07b1e51230cc9e825cd5e82d7d9d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G-mi-home-v1.1.0-beta.2.zip"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.all.bin",
+        "size": 1580064,
+        "sha256": "a7aa8d54f0d2a10d9bab94a3386c4c62d8b597a047971b8046949026d697aac5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G-mi-home.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.raw.bin",
+        "size": 1514528,
+        "sha256": "33f89822c9d8b128c1d4e19e2672e76c26f3a8c8bd2e0fa0ea418ee30be51823",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G-mi-home.raw.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G-mi-home.signed.bin",
+        "size": 1514720,
+        "sha256": "6289f54ad9ebe31061b3287c732db582264b438630921204f53a5fa011d39af3",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G-mi-home.signed.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1360896,
+        "sha256": "e85c7ef7816d2da08096c129cf97b20a60ca2588edc8f45ba49ab8f099233685",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "d208b0264b095e595ba4389ff7938d7b34d7a74aab5fa7a38357ae98b72078d2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "8036d3c0d512d3841004358e82954c64ab168d130bc0ff341737aa0656a25f4c",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1295360,
+        "sha256": "16ff53eaa5f442ef44cae175f667f257cf2d735477f0650c26608349dac9d025",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1295552,
+        "sha256": "eb782463dbf1e93109046aac157c0be24f59c5a19f2fc685665098e33321cd6a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "241c7a327743cafb4c9d815e80d4c04d246695ae43cd5a5d07285a2aa17d2f95",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "160e5759176d1e3fbcab4c73225f3aee66ef43b8db9db613f3e52f87d9621f6d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.2/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.1.0-beta.1": {
+    "published": "2026-12-11T07:13:38Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.1.0-beta.1",
+    "esp": "7c5dd29b0b2c68f2482011aca70be3bd40f483cc",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "5bd5ecb3a554f0c1d23cf6676eb1f4403070a09004e2f6aadc6d15c6254dd3e3",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1361008,
+        "sha256": "28ae321d7541acc8c09b2c9762e58ec49f06e0df31aaba33cef507ecd46e404d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 367,
+        "sha256": "982f5e228ddccd3b019b575ba91c499d11c891fbe3cffb072ced537b8c8c1f40",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 330,
+        "sha256": "8d38964506583bd812d06b3d0e1bde3cc5625832936bd2253ddfbd56b5dfd622",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1295472,
+        "sha256": "9f99395736c81e5178ea926c6b6145200b863856b362a8163544a0f21082fef1",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1295664,
+        "sha256": "37e14f2e895e90494dca15abc13c6c6b466494120d105694a2d85341695512aa",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1314,
+        "sha256": "3255bd5c99f5296cda10d450be04418ed741c40d787e7661a1455e857107227f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "6648c8312515a890352939f7ea9bde4d000fb387e0a8f2c82430b4f9850d1ccb",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.1.0-beta.1/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.0.0": {
+    "published": "2026-12-11T05:54:24Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0",
+    "esp": "8778fd38aedb47e7e524261c806d0dd0097afdbf",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "acba9c0b1e558326834bbe6221e11d855009000af907f25bd9359ddb6f531a64",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1356688,
+        "sha256": "4a237471195522109b0938200685196109d9ea46e8d8f1a8d58584e19875add2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 339,
+        "sha256": "09b395842d833e1201dbbad4d5e632d44323d702ef083fa792cc1abf20d3240e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 301,
+        "sha256": "56eb76cb6529e0e2b5280c8512d0cb343ce7f9b412ea5c41788487290ca8bd2f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1291152,
+        "sha256": "921cd18e4ebce8560de2eaf858784fb0c96de491feaedd04dcac854a06fdd438",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1291344,
+        "sha256": "52d83eb44b3f69486f8574c537f54798f210254a993ce34901e30b6781bdd826",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 24451,
+        "sha256": "3ad6dd16e9969f5ee7b07db0115b5a511867fa947cbcfc49871a28894cee296f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1148,
+        "sha256": "b51a3d4dbf2fd1607ce826a1f55848c78565010a206abd46ef60f242ba245c55",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "f7f5d3ef62595731fced8a8745684b01ca6f204dc2d6818f3c037b415a9f9939",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.0.0-rc.7": {
+    "published": "2026-11-17T05:40:22Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0-rc.7",
+    "esp": "e1b6aaa89cf8a45f159d5c815688e00e262fedd3",
+    "screen": "c59386c429871bc26339c7a6a19cfd5623241814",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "c214fa227b47a676a7d3bf675cebb552e7aeb0e0d80d8e1c6d7afa0295fa0812",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1354080,
+        "sha256": "e82dd78750e8a9886067ab12aab1fd51f968702de82c928ec4e80efe19658141",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "4c9fb1bea8e32744ab247b06d1c07258f83df21806cff0fed06ebc83fd0563a3",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "1b30ee9eb0b48ae56cf3e491730bdf091725a2b1a1c1249bdb85827b1c8fcf8d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1288544,
+        "sha256": "b588e0d33bffe93be509441d39a949f4427a930245bd8b43b13dbb27cca9ecff",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1288736,
+        "sha256": "3fc1a6c85d3b2dabc00cf032027ac62a6baced4030a0547a9c277d6b2b18dfa9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 22547,
+        "sha256": "194bd74a8cf2d673ac4f7cb7e712cd50bd35d1fa12eaf8613aaec182d3f0453b",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "77c7669b456bbed9b4ccad7f2617bf103d118b58664c36372edb6160a5c50afd",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "9cafaae14b47afd03c3bc0f53b63f4b7a2a99225ac0732ba39a8a6f18c3bf6c9",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "8f43035776ec9d18302d3a9bdbebdcc7b625abce19747dc5a4c21b5027f973db",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "f486a742f897e04c52da5a9228940c6550470b0d3ba72601174b4cca0887baa1",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.7/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "v1.0.0-rc.6": {
+    "published": "2026-11-09T01:30:38Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/v1.0.0-rc.6",
+    "esp": "ee42d8ec513c4ffb4c33e00c84a06442799383b5",
+    "screen": "98d6749cce55f5aa4fc356b2d55853f9fa415c21",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "95fa4958d4160de01f3b8c6dc1da7ede0fb0afd3f67b628221c4448de80984db",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1310672,
+        "sha256": "62b11835330ff333001ae64d1eaf935ef292cbd36147c63e45ec289015be1c7a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "583499c03f0ee7de8b0ae842fd9b0b4a7577f31d4b374f36518c4afeaf562051",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "dd5227575305dc40fd5ca3185cb32f349f467d78472977ed0b5ce9678669ff85",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1245136,
+        "sha256": "dafa5164c1cb6457cfcbe3bff959ba87e67cbaba1fc3c78178c6f31c490418ff",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1245328,
+        "sha256": "c6ef140988fa549c6c397032a55d6fc51073c8a84f01c422f0c9fa875aa16531",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 22445,
+        "sha256": "fc80600431e3423750214d27069076a8614df8d13fceda509dfc7b64b6919221",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "187061e8d8b6fafcacb4b4a6308aadc10b00556934dbfb1c43e833661e6348e7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "142ff9ae076cbb39c8c68ee82e294f7dd4649c04df82542042b71cb208f08606",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "78354e878b87b10255413a55e33a31c7b48b9b3580f74535772c3547bb86a650",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "05de51bd875958bd72dd944bd58dff40090af85f24c259b64c6bfef37d5776e4",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/v1.0.0-rc.6/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "rc6-20261109-51d92ec4": {
+    "published": "2026-11-08T17:21:37Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/rc6-20261109-51d92ec4",
+    "esp": "51d92ec457ee371eabebd134c27ea9f452469994",
+    "screen": "55e52f3e922f174b6c515279c8b3d742e42453ae",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "ff4981c106c32a62512367b78b6125133980d74ead0686c7e6e65d3509f80360",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1409776,
+        "sha256": "ea0b9a47edc978adc0136568aa2f09d2cf0ad0c6398f6f95593a8a2d2c7603d2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "449b149bb41173d982e6549a305d38c3fffbcd1a47ef014e4e80373a30d0bef0",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "6c85670377c362bfc085b6ac9a04b9e91ed565367b0c65ee78df70b1a6c522ad",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1344240,
+        "sha256": "5f0f62e8b6013cec62dbfa39d83fd9093629fb171f53df78cc3889bde66ae0d2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1344432,
+        "sha256": "5a55c19f6ed6bdaaad71761a7b2d16ab4196c2f4c29b6c9c2e796a4086d70f25",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 22445,
+        "sha256": "fc80600431e3423750214d27069076a8614df8d13fceda509dfc7b64b6919221",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "a5f132aec2aa282168dacbe3e4a07edc16d092cd70ef5a638a49431a678d054b",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "8bc7ffb51dd77937af4ff54a977e41473238b834672e1530372c034cf0618df8",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "acecbffa27ac243f0e88d35e75ee16449e52c9f95adf1b7ab56c74bce133d008",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "8ca7d0628038f1e0a602c99f4f57190264fb183807f2215ba949ef85a54b3ec1",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261109-51d92ec4/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "rc6-20261108-b4a08efd": {
+    "published": "2026-11-08T02:17:14Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/rc6-20261108-b4a08efd",
+    "esp": "b4a08efdb7a687ddfc694421ea0d7d873f0d89b1",
+    "screen": "6a924c50da94cc511b64cc894bcd661091032906",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "c53e55e1c5f2c9b3306eb2b53880f07df3f4a4bf46c1e2c377d240a7b4a7950a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1409264,
+        "sha256": "c39db72578cd10fda6d1267c52f510c30d92f9560226c244b231074e5c57b7b5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "fb637ad3da4943bcb65b3eacde728c1484799fd172c72f8664c8a51e5bdf39b7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "9731ed2eaef21e6e9a020ae6c60f259d914641966dc0ffe47e13f41dfe932426",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1343728,
+        "sha256": "26f9314cf9515d9e9a6954bf2a10a26bfe610dc96cc3026050b56137c0fed9ac",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1343920,
+        "sha256": "8d09d96c873f02dba42ad25a6e555cdc5ec3b1500f45be1abb4e9a949af1d047",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 22468,
+        "sha256": "3071152f483dd7bd13994c7662bae674c2b2ddae65cbb022eaeb86532c77a211",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "5a391bcd25f10e9225970b5977fce42ee2c9a86d5200ec5f7dd65b7c08823bde",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "ff027037d8537d3e4b82359cea8ab1e01b7e42301edfc26161bf39c1abf37650",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "02c44d918d5fe96d20b5a302fc2b9a37b821b30f5bce1ac984b869558878a01f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "a47ab1caf344af61d68c573cc0554e8cfde3d1be52a5f1111a62d3a5309df90e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-b4a08efd/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "rc6-20261108-be3250fe": {
+    "published": "2026-11-07T21:58:26Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/rc6-20261108-be3250fe",
+    "esp": "be3250fe08617f4a3e0d4b201b95a657815f0eb4",
+    "screen": "45dc408429a4a5f451b68d2d87da558a6eee69aa",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "1572a7998f5780bf78be844d7b150f3ac386b2789d9bd9aa63e3b3c726145329",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1406928,
+        "sha256": "d0e4fdb1cdafb7837ca3a2c1a518a2dcc9a4c800e2764c5806063450b2b70f8a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "cb26113a14b7ebdff5d32383e9fa9f539372b6e2eb6157721f3a77b44aa39263",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "2e70545165fadb791aa8a689f072b5c2bddec458bc69e3f8fa53737f0373fb3b",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1341392,
+        "sha256": "4ca46f739dea24bc7cb0ffda4f99bd5f173f9b259827108a44c1b65bfc53dcef",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1341584,
+        "sha256": "2ddba3e59f330c0a5a681d0e12fd79da0acca32382d76a08f7c892bc586e539a",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 20060,
+        "sha256": "2757703cdbf7f35a0da52fb5b2b30c73dab8a7c7471c44e4354649aa78205100",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "8d3020ccdfc9170e59ba27233285cedf953691245b219f0b53b94e9009eafc66",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "b6a8d80f708c1aefcc13756b10ddc26040659372eea4a60d82b0fcbaabb1df8e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "85f7196b69c41a49da6f6d66b125676baa34d104f56fd6a3754e685bf990b5f5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "7c264b0827b7bd92fb6d5d5168554dd82cc42787dfdf24064f4f9b9a5fe9fcf2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261108-be3250fe/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "rc6-20261107-b2477120": {
+    "published": "2026-11-07T14:16:38Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/rc6-20261107-b2477120",
+    "esp": "b2477120df5fa0b53a4bcb4cae480680bd66c460",
+    "screen": "3467a5a4cb4ba6bb7c5d12ab6fd07534e2f2e7ca",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "26998fe55470ed2f7209bb8721e19d8b2daaae1f54ac059ffc9087c3db1c1e7e",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1405840,
+        "sha256": "38735859b6011688a9a1188705aa8aedde31633a19d6b8b85005fa71a6d0ac01",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "9fee3d2c19c3198b1c135a9f365efcf44645dcb2c835462e3a725b184a30257f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "7bf19ae38e98ad52fe4d3eaf120dd405292c4f44132e6984e05d9fd07b94a7b7",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1340304,
+        "sha256": "0b61f50751524f710d1c3c39a7858ea81b39993f0e637e2fbf1a3225b189a937",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1340496,
+        "sha256": "3cc4411c25d2e4e0f731db74a23f0835d0f4c400d48a71d1160575a85853c117",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_direct-uart-af66ba22.tar.gz",
+        "size": 1105045,
+        "sha256": "44f56551445e72a9ad2e8f62f488c5de2b4165db5531bdeccd82a4f21046b4de",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_direct-uart-af66ba22.tar.gz"
+      },
+      {
+        "name": "daikin_G3_direct-uart-af66ba22.tar.gz.sha256",
+        "size": 104,
+        "sha256": "1ca025c03006c1701ddf5b598e8a7a88676bd0d39b3bc0e90aed499fa1e5d30d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_direct-uart-af66ba22.tar.gz.sha256"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 19972,
+        "sha256": "824132e8bda039ccf367c776eba97b5b7064f096582af2cc51158531660f0380",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "6c666251c60ff1cb76952f5f943f6fd295dcdd641cb00476ef444a4b1adc89bb",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "4c788fcde9e6e724014bbff7c3e8e1834bf782940b106495716bb4e9e8412c73",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "e62c8fae60bb199b01a1b316e34278acbbbdfc95ab403c789338a5423484cdb8",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "f2066892abde45d6865f333b3d01734683fc57b8a55d6712770201a902ae9c97",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-b2477120/SHA256SUMS-daikin-g3"
+      }
+    ]
+  },
+  "rc6-20261107-0b31fe38": {
+    "published": "2026-11-07T16:53:42Z",
+    "release": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/tag/rc6-20261107-0b31fe38",
+    "esp": "0b31fe385b7c1ae5784842069797be94cc8406fc",
+    "screen": "468fc410dc19f3dffec48e539d7f414db179d5dc",
+    "assets": [
+      {
+        "name": "budget-daikin-g3.json",
+        "size": 588,
+        "sha256": "c27ce45b8ead34bf6d654d057dffd7c902e15886b3a31236ded296aa0ac0227c",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/budget-daikin-g3.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.all.bin",
+        "size": 1405840,
+        "sha256": "64e310ff64cd7d6d7cfc61046f8117b16532b17a7cf362112e65144028b3cc91",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_BRY88BBA15G.all.bin"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.json",
+        "size": 359,
+        "sha256": "ecc345e6e802260d87dc85e6dd8f26746c04a0ee213b3ba8b07c13635ba53230",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_BRY88BBA15G.latest.json"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.latest.msgpack",
+        "size": 321,
+        "sha256": "b9861debacbda62457beec8706789820edf1fcf5c53041a5c052d3980df3bb62",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_BRY88BBA15G.latest.msgpack"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.raw",
+        "size": 1340304,
+        "sha256": "3e1b05374a4da2db153064eac5a16bcd33f571baccafee775e796edf01cf5e72",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_BRY88BBA15G.ota.bin.raw"
+      },
+      {
+        "name": "daikin_BRY88BBA15G.ota.bin.signed",
+        "size": 1340496,
+        "sha256": "74be9f6592e85d98e2b41e2693e21bd6f442fb9d17f34534f024258240cd7f59",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_BRY88BBA15G.ota.bin.signed"
+      },
+      {
+        "name": "daikin_G3_migration.tar.gz",
+        "size": 20060,
+        "sha256": "2757703cdbf7f35a0da52fb5b2b30c73dab8a7c7471c44e4354649aa78205100",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_G3_migration.tar.gz"
+      },
+      {
+        "name": "daikin_G3_recovery.bin",
+        "size": 421888,
+        "sha256": "5755ac83b32f6593128cb481f8bfa9020552a3b6e0ffd04d69d77193f056daf5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_G3_recovery.bin"
+      },
+      {
+        "name": "daikin_G3_screen.bin",
+        "size": 421888,
+        "sha256": "6e2273fee5b3221e09e472c1c3de0500acb1eb8ee5cdf3d50fdae573a2a028a2",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_G3_screen.bin"
+      },
+      {
+        "name": "daikin_G3_zh32.iotfnt",
+        "size": 1642911,
+        "sha256": "eb2a44f758a2866d4eb037709d85be32b3b18b077271243715af21aebcb76d1f",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/daikin_G3_zh32.iotfnt"
+      },
+      {
+        "name": "manifest-daikin-g3.json",
+        "size": 1163,
+        "sha256": "cdc4097836ed5093161c16a03042e6387f54cc19bafd38c3fdd6ee69668201b5",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/manifest-daikin-g3.json"
+      },
+      {
+        "name": "SHA256SUMS-daikin-g3",
+        "size": 368,
+        "sha256": "ab3debf04ea0745170b818c8dbb80e32843f36024ed5dde209fd37bc2857dc8d",
+        "url": "https://github.com/phicomm-io/iotcloud-community-firmware/releases/download/rc6-20261107-0b31fe38/SHA256SUMS-daikin-g3"
+      }
+    ]
+  }
+}
