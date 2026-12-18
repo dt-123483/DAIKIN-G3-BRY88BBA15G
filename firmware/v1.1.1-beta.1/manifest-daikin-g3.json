@@ -1,0 +1,36 @@
+{
+  "hardware_model": "BRY88BBA15G",
+  "flash_size": 8388608,
+  "factory_offset": 0,
+  "firmware_variant": "full",
+  "variants": {
+    "auto": {
+      "version": {
+        "version": "1.1.1-beta.1-62f579",
+        "base_version": "1.1.1-beta.1",
+        "git_commit": "62f579169b23a6356159654221ca912c79db05b9",
+        "git_tag": "v1.1.1-beta.1",
+        "dirty": false
+      },
+      "application": "daikin_BRY88BBA15G.ota.bin",
+      "factory": "daikin_BRY88BBA15G.all.bin",
+      "target": "BRY88BBA15G",
+      "firmware_variant": "full"
+    }
+  },
+  "frontend": {
+    "schema": 1,
+    "repository": "phicomm-io/iotcloud-community-frontend",
+    "commit": "a582ed4d0fa055cdb809311dec4a2ec20daccbac",
+    "release": "frontend-a582ed4d0fa055cdb809311dec4a2ec20daccbac",
+    "asset": "frontend.tar.gz",
+    "sha256": "e4aebcb6ded59a838da39608c53e067793a79418bd840fbfe3e8c1849dce7f7a",
+    "gzip_sha256": "b6ae9efa6c38bfbbd6e6b987dff7f0c1b3426053b6ec39b55a4742fe671ace1b",
+    "adapted_gzip_sha256": "52e36182a58519b6eccaccbf4343914251996d5d8ffeafa3303d6d8f40f472c9",
+    "mi_home_ble": false,
+    "product": "BRY88BBA15G",
+    "wifi_handoff_sha256": "58ad20b41d7bd0f7c8797c84c89125fd51f9992fa21eae56967e85e828866ba7"
+  },
+  "mi_home_ble": false,
+  "reference_commit": "9519f2916563a4f2d1718b2f0db825169192af82"
+}

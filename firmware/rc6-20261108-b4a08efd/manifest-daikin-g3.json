@@ -1,0 +1,33 @@
+{
+  "hardware_model": "BRY88BBA15G",
+  "flash_size": 8388608,
+  "factory_offset": 0,
+  "firmware_variant": "full",
+  "variants": {
+    "auto": {
+      "version": {
+        "version": "1.0.0-rc.6-b4a08e",
+        "base_version": "1.0.0-rc.6",
+        "git_commit": "b4a08efdb7a687ddfc694421ea0d7d873f0d89b1",
+        "git_tag": "v1.0.0-rc.6",
+        "dirty": false
+      },
+      "application": "daikin_BRY88BBA15G.ota.bin",
+      "factory": "daikin_BRY88BBA15G.all.bin",
+      "target": "BRY88BBA15G",
+      "firmware_variant": "full"
+    }
+  },
+  "frontend": {
+    "schema": 1,
+    "repository": "phicomm-io/iotcloud-community-frontend",
+    "commit": "7beb04ae1fe354a7d38ee648d691ef19f09fe357",
+    "release": "frontend-7beb04ae1fe354a7d38ee648d691ef19f09fe357",
+    "asset": "frontend.tar.gz",
+    "sha256": "4ae5cbbdc7fba172e18a319d6c908b147c81dede470f9e2f5fa8590ce6c8c085",
+    "gzip_sha256": "037d12b0068445df6231da80b8a02e1406202dc2d9d767c3be833bc46452fd5a",
+    "product": "BRY88BBA15G",
+    "adapted_gzip_sha256": "5868aa8475daf563c28ef541119e5ab411243906f347358c68f9c4ef1ba4a4a1"
+  },
+  "reference_commit": "9519f2916563a4f2d1718b2f0db825169192af82"
+}

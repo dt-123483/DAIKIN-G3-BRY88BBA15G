@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "model": "bry88bba15g",
+  "firmware_variant": "g3",
+  "application_bytes": 1340304,
+  "application_sha256": "0b61f50751524f710d1c3c39a7858ea81b39993f0e637e2fbf1a3225b189a937",
+  "elf_sha256": "6f4c238cbcb3e3f66309dde37163089e1dd7565629a42cd1c0262666e55e0bca",
+  "ota_layout": "stock",
+  "ota_slot_bytes": 1966080,
+  "configured_ota_slot_bytes": 1966080,
+  "stock_ota_slot_bytes": 1966080,
+  "stock_ota_compatible": true,
+  "wired_ota_compatible": true,
+  "flash_reserve_bytes": 32768,
+  "static_ram_bytes": 93036,
+  "static_ram_limit_bytes": 106496,
+  "passed": true
+}
