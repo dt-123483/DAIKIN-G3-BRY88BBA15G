@@ -568,9 +568,13 @@ static bool pollConnections(){
       || g3WifiSetup != G3WifiSetup::Idle
 #endif
       ;
+#ifdef IOTCLOUD_BRY88_SCREEN
+  const bool weatherPending = screenWeatherPrepare(millis(), ota || pairing || provisioning ||
+                                                             g3OnlineBusy || rebootAt);
+#endif
   const bool highMemory=pairing || provisioning
 #ifdef IOTCLOUD_BRY88_SCREEN
-      || g3OnlineBusy || screenWeatherBusy
+      || g3OnlineBusy || weatherPending || screenWeatherBusy
 #endif
       ;
   const bool paused=ota || highMemory;
@@ -605,6 +609,9 @@ static bool pollConnections(){
   const bool bleQuiesced=miHomeBleSetEnabled(running & PH_CONN_XIAOMI);
 #else
   const bool bleQuiesced=true;
+#endif
+#ifdef IOTCLOUD_BRY88_SCREEN
+  if (weatherPending) screenWeatherSchedule(millis(), bleQuiesced);
 #endif
   wasPaused=paused;
   connectionsQuiesced=ota && bleQuiesced;
@@ -701,6 +708,10 @@ void loop(){
 #ifdef IOTCLOUD_DAIKIN_G1
       constexpr float hcho = NAN;
       constexpr float tvocPpb = NAN;  // G1 exposes a VOC level, without concentration.
+#elif defined(IOTCLOUD_BRY88_SCREEN)
+      // G3 has no HCHO UART, but SS006 requires 3.1030 to be present.
+      constexpr float hcho = 0.0f;
+      const float tvocPpb = freshReading(TVOC);
 #else
       // SS006 requires this field even when the optional module is absent.
       static bool hchoProbeComplete = false;
