@@ -1,9 +1,10 @@
 # 归档声明与许可边界
 
-2026-12-18 · dt-123483/DAIKIN-G3-BRY88BBA15G
+首次归档 2026-12-18 · dt-123483/DAIKIN-G3-BRY88BBA15G
 
 这是独立整理的社区资料归档，与大金、小米及上游维护者无隶属或官方认证关系。名称和商标归各自权利人，使用它们是为了识别机型和兼容目标。原作者及贡献者保留版权。
 
+- 当前快照来源与上游提交见[同步记录](SYNC.md)。以下为首次归档来源。
 - [ESP32 工程原始提交](https://github.com/phicomm-io/iotcloud-community-firmware/tree/3478fb2ff7dc2e12fc9cfb6b7e275e4fdbd0aff3) 与 [屏幕工程原始提交](https://github.com/phicomm-io/iotcloud-bry88bba15g-screenmcu/tree/c59386c429871bc26339c7a6a19cfd5623241814) 随附各自 LICENSE。社区自有代码按 GPL-3.0 发布。本仓新增的原创说明、索引编排与脚本采用 GNU GPL 第 3 版，见 [LICENSE](LICENSE)。
 - 归档变更包括拆分目录、编写中文使用说明、生成版本索引和校验表。上游源码快照保留文件内容，省略 GitHub 工作流与管理文件、站点附带的原厂二进制和安装程序。原仓的多机型目录用于保留相对路径、构建脚本和第三方声明。仓内镜像没有重新编译、修改或重新签名。
 - 参阅[原始第三方声明](upstream/beta/THIRD_PARTY_NOTICES.md)、[许可文本](upstream/beta/licenses/)、[HomeSpan MIT 许可](upstream/beta/DAIKIN/lib/HomeSpan/LICENSE)、[屏幕工程说明](upstream/screen/README.md)。SDK、字体、图形、第三方库和依赖的权利分别由各自条款确定。下载或本地构建前请核对相应版本许可。

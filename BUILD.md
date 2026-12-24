@@ -2,11 +2,15 @@
 
 ## ESP32
 
-源码基线为 [v1.1.2-beta.2](upstream/beta/)，[G3 专用代码](upstream/beta/BRY88BBA15G/)与 [DAIKIN 公共工程](upstream/beta/DAIKIN/)共同构建。建议在 Linux 或 WSL2 的 Linux 文件系统中使用 Git 检出。准备 Python 3.11、venv、Git、CMake、Ninja、常用 C/C++ 构建工具和网络。第一次构建会下载依赖。上游 check_version.py 依赖独立 Git 根目录和提交信息，建议按以下命令检出与快照相同的标签构建。不能直接将本仓的子目录视为独立 Git 仓库。
+当前[源码快照](upstream/beta/)对应的版本见[同步记录](SYNC.md)，[G3 专用代码](upstream/beta/BRY88BBA15G/)与 [DAIKIN 公共工程](upstream/beta/DAIKIN/)共同构建。建议在 Linux 或 WSL2 的 Linux 文件系统中使用 Git 检出。准备 Python 3.11、venv、Git、CMake、Ninja、常用 C/C++ 构建工具和网络。第一次构建会下载依赖。上游 check_version.py 依赖独立 Git 根目录和提交信息，建议按以下命令检出与快照相同的提交构建。不能直接将本仓的子目录视为独立 Git 仓库。
 
 ```bash
-git clone --branch v1.1.2-beta.2 --depth 1 https://github.com/phicomm-io/iotcloud-community-firmware.git g3-build
+commit=$(cat upstream/beta/.archive-commit)
+git init g3-build
 cd g3-build
+git remote add origin https://github.com/phicomm-io/iotcloud-community-firmware.git
+git fetch --depth=1 origin "$commit"
+git checkout --detach FETCH_HEAD
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install platformio -r requirements-build.txt
