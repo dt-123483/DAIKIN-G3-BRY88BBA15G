@@ -1,0 +1,34 @@
+name: Sync Daikin G3
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *'
+permissions:
+  contents: write
+concurrency: g3-archive
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out SHA-256 main
+        run: |
+          git init --object-format=sha256 -b main
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
+      - name: Refresh public releases and pinned sources
+        run: |
+          python3 sync.py
+          python3 archive.py
+      - name: Publish verified changes
+        run: |
+          git add -f firmware upstream/beta upstream/screen upstream/main-docs SYNC.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync G3 releases, source snapshots and guides"
+          git push origin HEAD:main
